@@ -1,14 +1,24 @@
-# Sharpie Studio · Testing 0.2.4.3
+# Sharpie Studio · Testing 0.2.4.4
 
-Open `/sharpie` after updating. Each character starts offline until you select **Enable sync**. You can also choose **Stay offline** to draw, import pictures and stamp yourself. Closing the notice without choosing leaves sync off and brings it back next time you open Studio.
+## Before you go online
 
-Sharpie saves your choice on this PC for each character and privacy revision. Regular updates and switching between these two builds keep that choice. A new privacy revision pauses sync until you choose again.
+Open `/sharpie` after updating. The new notice pauses sync for each character. The **Enable sync** button counts down for 30 seconds, then unlocks. Click it to go online. Waiting alone leaves sync off.
+
+Choose **Stay offline** immediately to draw, import pictures or stamp yourself. If you later turn off **Access → Privacy Mode**, the notice returns with a fresh 30-second timer. After you accept once, you can go offline and back online without another countdown for this character, PC and notice revision. Switching to a build with a different revision can bring the notice back.
+
+### Player-created artwork
+
+Online, you may see explicit, offensive, hateful or disturbing images. Sharpie Studio does not review artwork before it appears. Please respect other players. You can block a player in **Access**.
+
+**Access → Show artwork on other players** starts on. Turn it off to hide other players’ shared artwork, including their self-stamps. Sharpie clears these marks from your view and asks the service to stop sending them. Turn it back on to see eligible marks that are still active.
+
+Your own work, marks on your character and paint requests follow your existing permissions. **Who can paint me?** still defaults to **Ask first**. **Who else sees my marks?** still defaults to **No other viewers**.
 
 ## Get the update
 
-Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.3**. Keep other copies disabled.
+Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.4**. Keep other copies disabled.
 
-Testing 0.2.4.3 can sync with official 0.2.4.0 and testing 0.2.4.1 or 0.2.4.2. Your connection key and sharing settings carry over.
+Testing 0.2.4.4 can sync with official 0.2.4.0 and testing 0.2.4.1 through 0.2.4.3. Your connection key and sharing settings carry over.
 
 If you still have the old standalone **Sharpie Studio Testing** plugin, save your work, disable that copy and install **Sharpie Studio**. Use one repository entry. The original testing-only URL now offers the current testing package under its shared plugin name.
 
@@ -62,7 +72,7 @@ Choose **Access → Review privacy choices** to read the notice again. **Back** 
 
 - **Matching.** Sharpie creates a repeatable code from your character’s name and home world. These codes are pseudonymous. Someone who knows both can recognize a matching code. Pairings come from the clients, and Sharpie cannot verify game account ownership.
 - **Reconnecting.** Sharpie generates a random connection key for each character on your PC. Windows protects the saved key. The service keeps the matching code and a fingerprint of the key so it can recognize returning players. Changing PCs or resetting plugin data can interrupt access.
-- **Artwork.** Sharpie uses an encrypted WebSocket to send cropped stamp artwork, placement and texture dimensions, approval decisions and permission to keep a mark. The service processes that data to deliver stamps. For 24 hours after placement, it keeps the stamp code and the artist’s matching code to prevent duplicate submissions.
+- **Artwork.** Sharpie uses an encrypted WebSocket to send your viewing preference, cropped stamp artwork, placement and texture dimensions, approval decisions and permission to keep a mark. The service processes that data to deliver stamps. For 24 hours after placement, it keeps the stamp code and the artist’s matching code to prevent duplicate submissions.
 - **Nearby pairs.** Sharpie sends temporary codes for up to 64 nearby PlayerSync or Lightless pairs per connection, including pairs who may not use Sharpie. The service keeps these codes with the active connection. Only reciprocal matches exchange permission settings and receive each other’s matching codes. Players no longer receive a directory of everyone online.
 - **Paint access.** An initial request under **Ask first** contains no artwork. The request and any one-time grant each expire within two minutes. One placement uses up the grant. The wearer then reviews the artwork. Session and permanent approvals allow aiming, local skin tone sampling and automatic acceptance.
 - **Local rendering.** Sharpie reads locally available skin textures to display permitted marks. The **Skin tone** paper option samples a permitted target’s color for the drawing background. Skin texture pixels, the paper sample and local file paths stay out of the stamp. Other plugins handle their own data.
@@ -79,10 +89,10 @@ Include the plugin version, the steps you took, the expected result and what eac
 [Checksums](SHA256SUMS)
 
 
-- **Current 0.2.4.3** · [Plugin ZIP](SharpieStudio-0.2.4.3-dist.zip) · [Matching source](SharpieStudio-0.2.4.3-source.zip)
-- **Previous 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
-- **Earlier 0.2.4.1** · [Plugin ZIP](SharpieStudio-0.2.4.1-dist.zip) · [Matching source](SharpieStudio-0.2.4.1-source.zip)
+- **Current 0.2.4.4** · [Plugin ZIP](SharpieStudio-0.2.4.4-dist.zip) · [Matching source](SharpieStudio-0.2.4.4-source.zip)
+- **Previous 0.2.4.3** · [Plugin ZIP](SharpieStudio-0.2.4.3-dist.zip) · [Matching source](SharpieStudio-0.2.4.3-source.zip)
+- **Earlier 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
 
-Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/59a02cabdb1856006df0c581dbc497942b68cb69/testing).
+Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/354ad88f04a4dfdca9569d7e89db6d46587327a2/testing).
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE)
