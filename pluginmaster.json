@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.4.0-dist.zip",
     "LastUpdate": 1798403947,
     "Changelog": "Both players need this update. Open /sharpie to review sync once. Mutual matching replaces the online directory. Tighter stamp checks protect shared artwork. Keep your settings.",
-    "TestingAssemblyVersion": "0.2.4.3",
+    "TestingAssemblyVersion": "0.2.4.4",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.3-dist.zip",
-    "TestingChangelog": "UV Artwork Export. In Marks, choose Export PNG on a stamp you placed on yourself. Save a transparent mapped PNG, combine selected stamps or export the original Studio drawing. No skin is included."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.4-dist.zip",
+    "TestingChangelog": "Open /sharpie to review the new artwork notice. Enable sync unlocks after 30 seconds the first time each character goes online. Stay offline works immediately. Hide shared art in Access under Show artwork on other players."
   }
 ]
