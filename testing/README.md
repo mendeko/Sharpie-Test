@@ -1,10 +1,12 @@
-# Sharpie Studio · Testing 0.2.4.4
+# Sharpie Studio · Testing 0.2.4.5
 
-## Before you go online
+## First time in Studio
 
-Open `/sharpie` after updating. The new notice pauses sync for each character. The **Enable sync** button counts down for 30 seconds, then unlocks. Click it to go online. Waiting alone leaves sync off.
+Open `/sharpie` to choose **Stay offline** or **Enable sync**. You can draw, import images and stamp yourself offline immediately. **Privacy & sharing details** explains how pairing works and what sync sends.
 
-Choose **Stay offline** immediately to draw, import pictures or stamp yourself. If you later turn off **Access → Privacy Mode**, the notice returns with a fresh 30-second timer. After you accept once, you can go offline and back online without another countdown for this character, PC and notice revision. Switching to a build with a different revision can bring the notice back.
+The first time you go online, **Enable sync** unlocks after 30 seconds. Click it to connect. If you start offline, turning off **Access → Privacy Mode** brings up the same countdown.
+
+Already chose on this character in 0.2.4.4? Your choice carries over. Open **Access → Review privacy choices** to see the new layout.
 
 ### Player-created artwork
 
@@ -16,9 +18,9 @@ Your own work, marks on your character and paint requests follow your existing p
 
 ## Get the update
 
-Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.4**. Keep other copies disabled.
+Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.5**. Keep other copies disabled.
 
-Testing 0.2.4.4 can sync with official 0.2.4.0 and testing 0.2.4.1 through 0.2.4.3. Your connection key and sharing settings carry over.
+Testing 0.2.4.5 can sync with official 0.2.4.0 and testing 0.2.4.1 through 0.2.4.4. Your connection key and sharing settings carry over.
 
 If you still have the old standalone **Sharpie Studio Testing** plugin, save your work, disable that copy and install **Sharpie Studio**. Use one repository entry. The original testing-only URL now offers the current testing package under its shared plugin name.
 
@@ -89,10 +91,10 @@ Include the plugin version, the steps you took, the expected result and what eac
 [Checksums](SHA256SUMS)
 
 
-- **Current 0.2.4.4** · [Plugin ZIP](SharpieStudio-0.2.4.4-dist.zip) · [Matching source](SharpieStudio-0.2.4.4-source.zip)
-- **Previous 0.2.4.3** · [Plugin ZIP](SharpieStudio-0.2.4.3-dist.zip) · [Matching source](SharpieStudio-0.2.4.3-source.zip)
-- **Earlier 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
+- **Current 0.2.4.5** · [Plugin ZIP](SharpieStudio-0.2.4.5-dist.zip) · [Matching source](SharpieStudio-0.2.4.5-source.zip)
+- **Previous 0.2.4.4** · [Plugin ZIP](SharpieStudio-0.2.4.4-dist.zip) · [Matching source](SharpieStudio-0.2.4.4-source.zip)
+- **Earlier 0.2.4.3** · [Plugin ZIP](SharpieStudio-0.2.4.3-dist.zip) · [Matching source](SharpieStudio-0.2.4.3-source.zip)
 
-Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/354ad88f04a4dfdca9569d7e89db6d46587327a2/testing).
+Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/fa0fc13f1b85828f3fef0551b6ea7902eae9d2fc/testing).
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE)

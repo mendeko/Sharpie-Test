@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.4.4",
+    "AssemblyVersion": "0.2.4.5",
     "Description": "Draw or import a design and stamp it on yourself or a friend.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.4-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.4-dist.zip",
-    "LastUpdate": 1798410678,
-    "Changelog": "Open /sharpie to review the new artwork notice. Enable sync unlocks after 30 seconds the first time each character goes online. Stay offline works immediately. Hide shared art in Access under Show artwork on other players."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.5-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.5-dist.zip",
+    "LastUpdate": 1798414001,
+    "Changelog": "A shorter welcome screen keeps the countdown on Enable sync. Open Privacy & sharing details for more. Your existing choice stays saved. To see the new layout, go to Access and select Review privacy choices."
   }
 ]
