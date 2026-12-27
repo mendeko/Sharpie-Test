@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.3.2",
+    "AssemblyVersion": "0.2.4.0",
     "Description": "Draw or import a design and stamp it on yourself or a friend.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,13 +20,13 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.3.2-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.3.2-dist.zip",
-    "LastUpdate": 1798397668,
-    "Changelog": "Open /sharpie to choose Stay offline or Enable sync. Ask first now covers aiming and artwork. By default only the wearer and artist see each mark. Review privacy choices in Access. Both players should update.",
-    "TestingAssemblyVersion": "0.2.3.3",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.4.0-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.4.0-dist.zip",
+    "LastUpdate": 1798403947,
+    "Changelog": "Both players need this update. Open /sharpie to review sync once. Mutual matching replaces the online directory. Tighter stamp checks protect shared artwork. Keep your settings.",
+    "TestingAssemblyVersion": "0.2.4.1",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.3.3-dist.zip",
-    "TestingChangelog": "Open /sharpie to review the updated privacy notice once per character. Find Review privacy choices and the turquoise Privacy Mode switch in Access. This build shares stamps with official 0.2.3.2."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.1-dist.zip",
+    "TestingChangelog": "Same security changes as official 0.2.4.0. Update both players and open /sharpie to review sharing once per character."
   }
 ]
