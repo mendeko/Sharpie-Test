@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.2.0",
+    "AssemblyVersion": "0.2.3.2",
     "Description": "Draw or import a design and stamp it on yourself or a friend.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,13 +20,13 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.2.0-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.2.0-dist.zip",
-    "LastUpdate": 1798337115,
-    "Changelog": "Create stamps with Advanced colors and a live brush preview. Manage individual permissions, choose from eight alerts and clear your marks in one place. Sharing now uses Cloudflare. Update both players and review Access after upgrading.",
-    "TestingAssemblyVersion": "0.2.3.1",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.3.2-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/SharpieStudio-0.2.3.2-dist.zip",
+    "LastUpdate": 1798397668,
+    "Changelog": "Open /sharpie to choose Stay offline or Enable sync. Ask first now covers aiming and artwork. By default only the wearer and artist see each mark. Review privacy choices in Access. Both players should update.",
+    "TestingAssemblyVersion": "0.2.3.3",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.3.1-dist.zip",
-    "TestingChangelog": "Clearer privacy wording in the welcome screen and Access. See how Sharpie matches you with friends, what sync shares and how to work offline. Your settings and permissions stay the same."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.3.3-dist.zip",
+    "TestingChangelog": "Open /sharpie to review the updated privacy notice once per character. Find Review privacy choices and the turquoise Privacy Mode switch in Access. This build shares stamps with official 0.2.3.2."
   }
 ]
