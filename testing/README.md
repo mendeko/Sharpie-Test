@@ -1,4 +1,4 @@
-# Sharpie Studio · Testing 0.2.4.1
+# Sharpie Studio · Testing 0.2.4.2
 
 Open `/sharpie` after updating. Each character starts offline until you select **Enable sync**. You can also choose **Stay offline** to draw, import pictures and stamp yourself. Closing the notice without choosing leaves sync off and brings it back next time you open Studio.
 
@@ -6,11 +6,20 @@ Sharpie saves your choice on this PC for each character and privacy revision. Re
 
 ## Get the update
 
-Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.1**. Keep other copies disabled.
+Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.2**. Keep other copies disabled.
 
-Both players must update. Official 0.2.4.0 and testing 0.2.4.1 share the new sync service. Older releases still work offline. Your existing connection key and permission settings carry over. Opening `/sharpie` asks you to review sharing once per character.
+Testing 0.2.4.2 can sync with official 0.2.4.0 and testing 0.2.4.1. Your connection key and sharing settings carry over.
 
 If you still have the old standalone **Sharpie Studio Testing** plugin, save your work, disable that copy and install **Sharpie Studio**. Use one repository entry. The original testing-only URL now offers the current testing package under its shared plugin name.
+
+## What's new in testing
+
+- **Import** shows the file limits, original dimensions and file size. The file picker has a wider scrollbar and larger rows. Choose a PNG, JPEG or supported WebP up to 24 MiB, 25 megapixels and 8192 pixels per side.
+- **Draw** shows an estimated maximum stamp size when you aim at skin. Until Studio knows the texture dimensions, it uses a labeled 4K estimate. The final result depends on detail, zoom, seams and placement. **Fit to share** changes the size of the next stamp. It leaves the canvas alone.
+- A stamp that exceeds the sharing limit triggers a warning under **Stamp** and a chat notice unless muted. Self stamps stay local. On another player, Sharpie removes the preview. Try the suggested size and place a new stamp. Ask again if the last placement used a one-time permission.
+- **Allow softer copy** starts off. Turn it on to keep a large placement if you accept less detail on the receiving screen. Sharpie tries lossless compression first and only fits the shared copy when needed. The local stamp and drawing keep their resolution. Very large placements can still exceed the safety limits.
+- **Shade boost** starts at zero. Raise it to strengthen midtone contrast in the preview and new stamps. The Library saves your original ink. Layers now blend with more precision before rounding. Lighting and materials still affect color in game.
+- **Marks** gives each stamp its own border. Hover over one of your new marks for the full design. Received marks show the projected ink. The extra preview stays local.
 
 ## Try it with a friend
 
@@ -60,10 +69,10 @@ Include the plugin version, the steps you took, the expected result and what eac
 [Checksums](SHA256SUMS)
 
 
-- **Current 0.2.4.1** · [Plugin ZIP](SharpieStudio-0.2.4.1-dist.zip) · [Matching source](SharpieStudio-0.2.4.1-source.zip)
-- **Previous 0.2.3.3** · [Plugin ZIP](SharpieStudio-0.2.3.3-dist.zip) · [Matching source](SharpieStudio-0.2.3.3-source.zip)
-- **Earlier 0.2.3.1** · [Plugin ZIP](SharpieStudio-0.2.3.1-dist.zip) · [Matching source](SharpieStudio-0.2.3.1-source.zip)
+- **Current 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
+- **Previous 0.2.4.1** · [Plugin ZIP](SharpieStudio-0.2.4.1-dist.zip) · [Matching source](SharpieStudio-0.2.4.1-source.zip)
+- **Earlier 0.2.3.3** · [Plugin ZIP](SharpieStudio-0.2.3.3-dist.zip) · [Matching source](SharpieStudio-0.2.3.3-source.zip)
 
-Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/4b5f9402d1086fe44bbb21559262af2822d1f1b5/testing).
+Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/c3db4ccf243a3f1301794cd7b0a039a0b263636b/testing).
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE)
