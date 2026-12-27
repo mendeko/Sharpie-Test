@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "Mendeko",
+    "Name": "Sharpie Studio",
+    "InternalName": "SharpieStudio",
+    "AssemblyVersion": "0.2.3.3",
+    "Description": "Draw or import a design and stamp it on yourself or a friend.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
+    "Tags": [
+      "ui",
+      "roleplay",
+      "utility"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Create and share stamps with nearby friends.",
+    "AcceptsFeedback": true,
+    "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.3.3-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.3.3-dist.zip",
+    "LastUpdate": 1798397668,
+    "Changelog": "Open /sharpie to review the updated privacy notice once per character. Find Review privacy choices and the turquoise Privacy Mode switch in Access. This build shares stamps with official 0.2.3.2."
+  }
+]
