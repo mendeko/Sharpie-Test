@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.4.2",
+    "AssemblyVersion": "0.2.4.3",
     "Description": "Draw or import a design and stamp it on yourself or a friend.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.2-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.2-dist.zip",
-    "LastUpdate": 1798407649,
-    "Changelog": "Improved shading precision and added Shade boost. See import limits, aim for a size estimate and use Fit to share. Allow softer copy is optional and off by default. Your new marks show full design previews in bordered rows."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.3-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.4.3-dist.zip",
+    "LastUpdate": 1798408428,
+    "Changelog": "UV Artwork Export. In Marks, choose Export PNG on a stamp you placed on yourself. Save a transparent mapped PNG, combine selected stamps or export the original Studio drawing. No skin is included."
   }
 ]

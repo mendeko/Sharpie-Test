@@ -1,4 +1,4 @@
-# Sharpie Studio · Testing 0.2.4.2
+# Sharpie Studio · Testing 0.2.4.3
 
 Open `/sharpie` after updating. Each character starts offline until you select **Enable sync**. You can also choose **Stay offline** to draw, import pictures and stamp yourself. Closing the notice without choosing leaves sync off and brings it back next time you open Studio.
 
@@ -6,13 +6,23 @@ Sharpie saves your choice on this PC for each character and privacy revision. Re
 
 ## Get the update
 
-Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.2**. Keep other copies disabled.
+Save your current design in **Library**. Use the [usual repository](../README.md#install-in-dalamud). Enable plugin testing in Dalamud. Right-click **Sharpie Studio** in `/xlplugins`, check **Receive plugin testing versions**, reopen the installer and update to **0.2.4.3**. Keep other copies disabled.
 
-Testing 0.2.4.2 can sync with official 0.2.4.0 and testing 0.2.4.1. Your connection key and sharing settings carry over.
+Testing 0.2.4.3 can sync with official 0.2.4.0 and testing 0.2.4.1 or 0.2.4.2. Your connection key and sharing settings carry over.
 
 If you still have the old standalone **Sharpie Studio Testing** plugin, save your work, disable that copy and install **Sharpie Studio**. Use one repository entry. The original testing-only URL now offers the current testing package under its shared plugin name.
 
-## What's new in testing
+## UV Artwork Export
+
+1. Place a stamp on yourself. Under **Marks → You → By You**, click **Export PNG** beside it. You can also open **Export → UV Artwork** and select your stamps.
+2. Choose **Mapped PNG** for the transparent layer at its original position and texture dimensions. The placement can look split where it wraps around the body. Lay the PNG over a matching UV layout without cropping, scaling or flipping it.
+3. Select more stamps to combine them in the order you painted them. Each affected texture sheet gets its own file, such as `Body.png` or `Legs.png`. Use **Next sheet** to check the previews. The checkerboard shows transparency.
+4. For a single stamp, **Original PNG** gives you the visible 384 × 384 artwork as stamped, including Shade boost and before wrapping. This is the Studio canvas. To keep a larger imported source, keep the original image file.
+5. Save and click **Open saved PNG folder**. Each save creates a new folder under `%LOCALAPPDATA%\Sharpie Studio\Exports\Artwork`.
+
+PNG export works offline. It uses your current self-stamps and never adds the paper, underlying skin or other artists’ marks. Save while the mark is still present. A saved PNG stays on disk when you remove the stamp. The existing **Skin copy · PMP** option has separate permissions.
+
+## Photo and shading tools
 
 - **Import** shows the file limits, original dimensions and file size. The file picker has a wider scrollbar and larger rows. Choose a PNG, JPEG or supported WebP up to 24 MiB, 25 megapixels and 8192 pixels per side.
 - **Draw** shows an estimated maximum stamp size when you aim at skin. Until Studio knows the texture dimensions, it uses a labeled 4K estimate. The final result depends on detail, zoom, seams and placement. **Fit to share** changes the size of the next stamp. It leaves the canvas alone.
@@ -69,10 +79,10 @@ Include the plugin version, the steps you took, the expected result and what eac
 [Checksums](SHA256SUMS)
 
 
-- **Current 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
-- **Previous 0.2.4.1** · [Plugin ZIP](SharpieStudio-0.2.4.1-dist.zip) · [Matching source](SharpieStudio-0.2.4.1-source.zip)
-- **Earlier 0.2.3.3** · [Plugin ZIP](SharpieStudio-0.2.3.3-dist.zip) · [Matching source](SharpieStudio-0.2.3.3-source.zip)
+- **Current 0.2.4.3** · [Plugin ZIP](SharpieStudio-0.2.4.3-dist.zip) · [Matching source](SharpieStudio-0.2.4.3-source.zip)
+- **Previous 0.2.4.2** · [Plugin ZIP](SharpieStudio-0.2.4.2-dist.zip) · [Matching source](SharpieStudio-0.2.4.2-source.zip)
+- **Earlier 0.2.4.1** · [Plugin ZIP](SharpieStudio-0.2.4.1-dist.zip) · [Matching source](SharpieStudio-0.2.4.1-source.zip)
 
-Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/c3db4ccf243a3f1301794cd7b0a039a0b263636b/testing).
+Older releases remain in [Git history](https://github.com/mendeko/Sharpie-Test/tree/59a02cabdb1856006df0c581dbc497942b68cb69/testing).
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE)
