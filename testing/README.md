@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.19</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.1</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,16 +10,18 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Official 0.2.10.0 now includes this preview’s features and fixes.** The dedicated Testing feed remains available for future previews. Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
+**Join Discord** is available at the top right of every Studio tab. Clicking it opens the community invite directly in your browser. Official and Testing both offer 0.2.10.1 through separate feeds.
 
-**New in 0.2.9.19** · A short redraw gives the actor time to recover. Sharpie rechecks the actor before removal, retries stalled sync connections and preserves unreadable permissions when you save new choices. See the [inspection checklist](GPose-testing.md#what-to-inspect) and [local recovery details](GPose-testing.md#recovery-on-this-pc).
+Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
+
+**Earlier improvements** · A short redraw gives the actor time to recover. Sharpie rechecks the actor before removal, retries stalled sync connections and preserves unreadable permissions when you save new choices. See the [inspection checklist](GPose-testing.md#what-to-inspect) and [local recovery details](GPose-testing.md#recovery-on-this-pc).
 
 ## Get the update
 
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
-- **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.0**.
-- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.9.19**. The regular repository offers previews only when a newer Testing build is available.
+- **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
+- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.10.1**. The regular repository offers previews only when a newer Testing build is available.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -98,7 +100,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.9.19** · [Plugin ZIP](SharpieStudio-0.2.9.19-dist.zip) · [Matching source](SharpieStudio-0.2.9.19-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.1** · [Plugin ZIP](SharpieStudio-0.2.10.1-dist.zip) · [Matching source](SharpieStudio-0.2.10.1-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

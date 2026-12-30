@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.0",
+    "AssemblyVersion": "0.2.10.1",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.0-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.0-dist.zip",
-    "LastUpdate": 1798670462,
-    "Changelog": "Save your drawing and leave GPose before updating. In GPose, open Draw, select yourself and choose Create stampable actor. Penumbra is required for this optional actor. Glamourer can copy your look. New GPose stamps stay in your local photo session. Also includes Fill, Write, Lilac paper, improved face conversion checks and fixes for redraws, cleanup, settings and sync reconnects."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
+    "LastUpdate": 1798672254,
+    "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser."
   }
 ]

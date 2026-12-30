@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.10.0 · GPose guide
+# Sharpie Studio 0.2.10.1 · GPose guide
 
 **Official build · Dalamud API 15**
 
@@ -8,7 +8,7 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 In GPose, select yourself in **Draw** and choose **Create stampable actor**. Penumbra provides a temporary collection for the extra actor. Glamourer can copy your current look. New photo stamps stay in your local GPose scene and disappear when you leave. You can also try **Fill** and **Write** on Lilac paper, check appearance and model loading in **Diagnostics**, and use the updated face conversion checks.
 
-**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.0** after the update. Keep one copy enabled.
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.1** after the update. Keep one copy enabled.
 
 ### What to inspect
 

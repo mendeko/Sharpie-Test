@@ -14,8 +14,12 @@
 
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
-| **Official** | [0.2.10.0](release/README.md) | Recommended for everyday use. Includes [GPose](release/README.md#stamp-yourself-in-gpose), Fill, Write and the latest fixes. |
-| **Testing** | [0.2.9.19](testing/README.md) | The previous preview remains on its separate feed. Its features are now in Official. |
+| **Official** | [0.2.10.1](release/README.md) | Recommended for everyday use. Includes [GPose](release/README.md#stamp-yourself-in-gpose), Fill, Write and the latest fixes. |
+| **Testing** | [0.2.10.1](testing/README.md) | The same build as Official, on the separate feed for future previews. |
+
+## What’s new in 0.2.10.1
+
+Choose **Join Discord** in the upper right of any Studio tab to open the community invite in your browser. Discord handles the invitation.
 
 ## What’s new in 0.2.10.0
 
@@ -91,8 +95,8 @@ Use Dalamud for in-game updates. Each build below has its own matching source an
 
 | Channel | Package | Source | Verify |
 | --- | --- | --- | --- |
-| Official | [0.2.10.0 ZIP](release/SharpieStudio-0.2.10.0-dist.zip) | [Source](release/SharpieStudio-0.2.10.0-source.zip) | [SHA-256](release/SHA256SUMS) |
-| Testing | [0.2.9.19 ZIP](testing/SharpieStudio-0.2.9.19-dist.zip) | [Source](testing/SharpieStudio-0.2.9.19-source.zip) | [SHA-256](testing/SHA256SUMS) |
+| Official | [0.2.10.1 ZIP](release/SharpieStudio-0.2.10.1-dist.zip) | [Source](release/SharpieStudio-0.2.10.1-source.zip) | [SHA-256](release/SHA256SUMS) |
+| Testing | [0.2.10.1 ZIP](testing/SharpieStudio-0.2.10.1-dist.zip) | [Source](testing/SharpieStudio-0.2.10.1-source.zip) | [SHA-256](testing/SHA256SUMS) |
 
 [Build instructions](release/README.md#build-and-verify) · [Previous versions and matching source](ARCHIVE.md)
 

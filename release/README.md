@@ -1,14 +1,18 @@
-# Sharpie Studio 0.2.10.0
+# Sharpie Studio 0.2.10.1
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE) · [Release notice](../NOTICE.md)
 
 [Install](../README.md#install-in-dalamud) · [Quick start](#quick-start) · [GPose](#stamp-yourself-in-gpose) · [Placement](#placement-controls) · [Permissions](#requests-and-marks) · [Diagnostics](#diagnostics) · [Build and verify](#build-and-verify) · [Testing](../testing/README.md)
 
+## What’s new in 0.2.10.1
+
+Select **Join Discord** in the upper right of any Studio tab to open the community invite in your browser. You can accept the invite in Discord.
+
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.1** after the update. Keep one copy enabled.
+
 ## What’s new in 0.2.10.0
 
 In GPose, select yourself in **Draw** and choose **Create stampable actor**. Penumbra provides a temporary collection for the extra actor. Glamourer can copy your current look. New photo stamps stay in your local GPose scene and disappear when you leave. You can also try **Fill** and **Write** on Lilac paper, check appearance and model loading in **Diagnostics**, and use the updated face conversion checks.
-
-**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.0** after the update. Keep one copy enabled.
 
 ### What to inspect
 
@@ -240,7 +244,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 **Troubleshooting.** After a placement attempt, use **Draw → Diagnostics → Copy full report** at the bottom of the window. The stamp section includes the version, placement stage, texture dimensions, coordinate ranges, how the sampler was identified, the pixel source, skipped hair sections, sample counts, input mode and timings. Copying puts it on your clipboard. Sharpie does not send it. No character names, file paths, keys or artwork are included.
 
-**Version check.** Official 0.2.10.0 uses the same face and body sync formats as Official 0.2.9.0 and Testing 0.2.9.19. Face Sync needs a compatible service and clients. Older versions can still exchange ordinary body stamps. Reloading the plugin ends the current session.
+**Version check.** Version 0.2.10.1 keeps the same face and body sync formats as Official 0.2.10.0 and Testing 0.2.9.19. Face Sync needs a compatible service and clients. Older versions can still exchange ordinary body stamps. Reloading the plugin ends the current session.
 
 **Try it with a friend.** Place a stamp with permission, wait for acceptance and have the artist leave the area. Have the connected wearer enter a venue, then meet up again. When the artist comes back, let the character finish loading. Check that the stamp stays visible, appears once under **Marks** and has its original time left. Remove it and check that it stays gone after another redraw.
 
@@ -283,7 +287,7 @@ The sync service delivers eligible projected artwork. Sharpie applies import res
    ```
 
 2. In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Use the regular repository above and leave **Receive plugin testing versions** off for Official. Keep one copy enabled.
-3. Once your character is in the world, type `/sharpie` and check the title for **0.2.10.0**. Use the arrow beside **X** to collapse the window. You can continue placing a stamp while collapsed. Press **Esc** while aiming in the game world to stop.
+3. Once your character is in the world, type `/sharpie` and check the title for **0.2.10.1**. Use the arrow beside **X** to collapse the window. You can continue placing a stamp while collapsed. Press **Esc** while aiming in the game world to stop.
 
 Studio starts closed. Type `/sharpie` to return to your last tab with your last layout, collapsed or expanded. Type it again or click **X** to close. Studio hides during area changes. Logging out or reloading the plugin closes it until you open it again.
 
@@ -315,7 +319,7 @@ With the option on, Sharpie sends temporary codes for your blocked players to th
 
 Changes can affect existing shared marks immediately. Previously private self-stamps are never replayed. Imports always stay private. Choosing a viewer grants no permission to paint.
 
-Official 0.2.10.0 and Testing 0.2.9.19 share the same sync service. If a friend is missing, compare version numbers and check that both players enabled sync.
+Official and Testing share the same sync service. If a friend is missing, compare version numbers and check that both players enabled sync.
 
 ## Save stamps as PNG
 

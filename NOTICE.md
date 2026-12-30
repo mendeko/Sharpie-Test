@@ -1,10 +1,10 @@
-# Sharpie Studio 0.2.10.0
+# Sharpie Studio 0.2.10.1
 
 **Sharpie Studio © 2026 Mendeko**
 
-Sharpie Studio 0.2.10.0 is free software. You can redistribute it and modify it under the [GNU Affero General Public License, version 3 only](LICENSE), as published by the Free Software Foundation. The program comes without warranty to the extent permitted by law.
+Sharpie Studio 0.2.10.1 is free software. You can redistribute it and modify it under the [GNU Affero General Public License, version 3 only](LICENSE), as published by the Free Software Foundation. The program comes without warranty to the extent permitted by law.
 
-This notice covers the Studio 0.2.10.0 client, its matching source, tests, build script and bundled quill design. Earlier releases, Sharpie Test, third-party software and the separate sync service retain their own terms.
+This notice covers the Studio 0.2.10.1 client, its matching source, tests, build script and bundled quill design. Earlier releases, Sharpie Test, third-party software and the separate sync service retain their own terms.
 
 Modified on 2026-12-30 by Chomuqo to add black default ink, Fill and Write, with tests and updated documentation.
 
@@ -40,4 +40,6 @@ Testing 0.2.9.19 · 2026-12-30. Added settings and shutdown safeguards, GPose re
 
 Official 0.2.10.0 · 2026-12-30. Promoted the tested 0.2.9.19 client with Official version and display labels.
 
-[Matching source and build instructions](https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.0-source.zip) · [Published releases](https://github.com/mendeko/Sharpie-Test)
+0.2.10.1 · 2026-12-30. Added a Join Discord button to the Studio header.
+
+[Matching source and build instructions](release/SharpieStudio-0.2.10.1-source.zip) · [Published releases](https://github.com/mendeko/Sharpie-Test)
