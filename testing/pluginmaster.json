@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.9.15",
+    "AssemblyVersion": "0.2.9.16",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.15-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.15-dist.zip",
-    "LastUpdate": 1798663963,
-    "Changelog": "Save your drawing before updating. Experimental GPose self-stamps require Penumbra. Select yourself in Sharpie → Draw → Create stampable actor. Check existing marks on the new actor beside you, then place a fresh stamp. Leave GPose and check cleanup. Copy the full Diagnostics report. Return to Official if unstable."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.16-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.16-dist.zip",
+    "LastUpdate": 1798665041,
+    "Changelog": "Save your drawing before updating. In GPose, select yourself in Draw → Create stampable actor. Keep Penumbra enabled. If you use Glamourer, the actor now requests your current outfit. Check the outfit and watch for flicker on both existing and fresh stamps. Include Stampable actor and Actor ink from Diagnostics."
   }
 ]

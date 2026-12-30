@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.15 · GPose test guide
+# Sharpie Studio 0.2.9.16 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -8,16 +8,26 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 **In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
+**New in 0.2.9.16** · If you use Glamourer, Sharpie asks it to copy your current outfit to the new actor once. Set up the outfit before creating the actor. To refresh it, remove the actor and create another. Glamourer is optional. If unavailable or locked, the actor uses the equipment copied from the game.
+
+Sharpie now checks whether existing ink can stay attached during equipment changes. This addresses a brief gap seen in an offline redraw test. Please check for flickering in game.
+
 This is an experimental native actor. The built-in GPose character stays in place. The new actor may differ in pose, scaling or appearance. Save your drawing before updating. If the client becomes unstable or a mark lands on the wrong character, stop testing and return to Official.
 
-1. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
-2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Check the two dots on the **new actor** before stamping. Note which dots appeared.
-3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Only the new actor should have stars.
-4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Include which dots and stars were visible.
+1. If you use Glamourer, wear an outfit that looks different from your equipped gear. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
+2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Compare the outfit, dyes and visible accessories. Check the two dots on the **new actor** before stamping. Note which dots appeared.
+3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Watch each stamp for 15 seconds with a still camera, then zoom in and out. Only the new actor should have stars.
+4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Mention any flicker, missing marks or outfit differences.
 
 **Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It cleans these up when you remove the actor or leave GPose. Original files stay unchanged.
 
 **Stampable actor** in Diagnostics shows setup progress and which skin textures were separate. A surface can still be blocked if it is shared during placement. The counters for private rendering below describe the built-in copy. A Sharpie-created actor uses the regular texture swap. A zero count for private draws is expected on that actor.
+
+### Checking the outfit and flicker
+
+- **Glamourer=equipment applied** means Glamourer accepted the request. Compare the visible gear yourself. If it says **unavailable** or **locked**, the game equipment can still appear. No unlock is required to use the actor.
+- **Actor ink** counts rechecks that kept the existing images, images reattached after displacement and requests for a full rebuild. The counts alone cannot prove what was visible.
+- If the stamp flickers, copy the report during GPose while the actor is still present. Note whether it affected the cheek, the shoulder or both, and whether the camera or equipment changed. Keep names, local paths, character files and artwork private.
 
 ### Reading the trace
 
