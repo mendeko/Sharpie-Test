@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.9.7",
+    "AssemblyVersion": "0.2.9.8",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.7-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.7-dist.zip",
-    "LastUpdate": 1798651604,
-    "Changelog": "Save your drawing before updating. Removed the blurry GPose overlay and restored 0.2.9.5 skin rendering. Shared textures can still stop a stamp with GPOSE-005. Check the GPose binding lines in Diagnostics after trying your own shoulder and a consenting friend’s shoulder."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.8-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.8-dist.zip",
+    "LastUpdate": 1798653183,
+    "Changelog": "Save your drawing before updating. GPose can now stamp your own skin when the photo copy has a separate handle for the same image. Shared-only textures still stop with GPOSE-005. Try your shoulder and cheek and check GPose self stamp in Diagnostics."
   }
 ]

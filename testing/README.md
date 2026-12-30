@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.7</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.8</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,13 +12,13 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.7**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.8**. Official stays on **0.2.9.0**.
 
-## GPose rendering rollback
+## Testing GPose self-stamps
 
-Testing 0.2.9.7 removes the blurry screen overlay from 0.2.9.6. Stamps use the same skin rendering as 0.2.9.5. **GPOSE-005** can still block a stamp if Sharpie finds a shared texture handle.
+Sharpie now checks for a separate skin texture handle on your verified GPose copy. If the copy has its own handle for the same image, Sharpie can use the normal skin renderer. **GPOSE-005** still stops a stamp when the only handle is shared or ownership is unclear. The screen overlay stays removed.
 
-Check an existing mark first. Try one small stamp on your shoulder. If a friend allows it, try their shoulder in the same session. Open **Diagnostics** and look for **GPose binding**. Sharpie keeps the last comparison for yourself and the last one for another player. You can share just those lines.
+Save your drawing before updating. Check an existing mark first. In GPose, try a small stamp on your shoulder and another on your cheek. Check a saved screenshot, then leave GPose. The new stamps should disappear and your earlier marks should return. If a stamp fails, copy **GPose self stamp** and **GPose binding** from Diagnostics after each attempt.
 
 ## GPose stamps stay in the photo
 
@@ -210,7 +210,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.7** · [Plugin ZIP](SharpieStudio-0.2.9.7-dist.zip) · [Matching source](SharpieStudio-0.2.9.7-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.8** · [Plugin ZIP](SharpieStudio-0.2.9.8-dist.zip) · [Matching source](SharpieStudio-0.2.9.8-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

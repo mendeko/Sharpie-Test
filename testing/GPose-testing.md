@@ -1,21 +1,22 @@
-# Sharpie Studio 0.2.9.7 · GPose test guide
+# Sharpie Studio 0.2.9.8 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
-## GPose rendering rollback
+## Testing GPose self-stamps
 
-Testing 0.2.9.7 removes the blurry screen overlay from 0.2.9.6. Stamps use the same skin rendering as 0.2.9.5. **GPOSE-005** can still block a stamp if Sharpie finds a shared texture handle.
+Sharpie now checks for a separate skin texture handle on your verified GPose copy. If the copy has its own handle for the same image, Sharpie can use the normal skin renderer. **GPOSE-005** still stops a stamp when the only handle is shared or ownership is unclear. The screen overlay stays removed.
 
-Check an existing mark first. Try one small stamp on your shoulder. If a friend allows it, try their shoulder in the same session. Open **Diagnostics** and look for **GPose binding**. Sharpie keeps the last comparison for yourself and the last one for another player. You can share just those lines.
+Save your drawing before updating. Check an existing mark first. In GPose, try a small stamp on your shoulder and another on your cheek. Check a saved screenshot, then leave GPose. The new stamps should disappear and your earlier marks should return. If a stamp fails, copy **GPose self stamp** and **GPose binding** from Diagnostics after each attempt.
 
-### How to read the comparison
+### How to read the results
 
-- **guard** shows whether Sharpie detected a shared handle when preparing the click. The result can change before the stamp finishes.
-- **original** and **photo** describe where Sharpie found the clicked handle on the original character and the GPose copy. **diffuse** means a live base color sampler points to it. **model reference** means only a material list confirmed it. **fallback** means only the fallback skin confirmed it. **unseen** means Sharpie did not find it on that character. **unknown** and **multiple** leave the comparison inconclusive.
-- With a single confirmed diffuse binding on each character, **material**, **resource** and **sampler** compare the live material, its underlying material resource and the sampler entry. Separate entries can still point to the same texture handle. These checks only report observations.
-- To compare a face as well, save the shoulder results before the next click. A redraw can change the bindings.
+- **GPose self stamp** reports a new placement. **GPose self replay** reports existing artwork separately. A native attachment confirms that the plugin attached the texture locally. Check the actual image in game.
+- **original shares=yes** means your original character also references the declared texture. **others=detected** flags a separate owner or conflicting swap. **others=unknown** means the scan was incomplete.
+- **binding=standard** uses the usual skin texture. **binding=separate sampler** means the game supplied a separate handle for the photo model. **native via separate handle** confirms the stamp used it.
+- **no separate handle** means Sharpie found no verified alternative. **unsafe alternate** means the ownership checks rejected a candidate. Both leave the shared texture untouched. A permission change will not fix a shared texture.
+- The report keeps the latest comparison for you and one for another player. Save the shoulder results before trying the cheek. If a friend allows it, try the same spot on their character as a control. Keep character names and artwork out of bug reports.
 
 ## GPose stamps stay in the photo
 
@@ -75,7 +76,7 @@ Open **Diagnostics** and copy the GPose and GPose sync sections. Include the too
 | GPOSE-002 | Multiple possible matches. Remove the extra copy and try again. |
 | GPOSE-003 | Camera projection unavailable or inconsistent. Try the default camera. |
 | GPOSE-004 | No usable skin surface. Try visible skin after the redraw. |
-| GPOSE-005 | Another character shares a texture. Sharpie skipped that texture. |
+| GPOSE-005 | Check GPose self stamp and GPose binding for shared or unverified textures. |
 | GPOSE-006 | Placement stopped. Include the Last stamp result. |
 | GPOSE-007 | A stored mark has no active texture. Check equipment and layout. |
 | GPOSE-008 | Artwork has not recovered after a redraw. |
