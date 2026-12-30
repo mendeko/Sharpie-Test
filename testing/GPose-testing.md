@@ -1,14 +1,33 @@
-# Sharpie Studio 0.2.9.17 · GPose test guide
+# Sharpie Studio 0.2.9.19 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
+## Testing update · 0.2.9.19
+
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.9.19** after the update. Keep one copy enabled.
+
+### What to inspect
+
+- Cancel during actor setup. Wait for cleanup to finish, then create the actor again. A short redraw can pause the actor for up to two seconds. If its identity or Penumbra collection changes, Sharpie stops using it.
+- Check existing marks on the extra actor before placing new ones. Compare the on-screen result against the setup checks in **Diagnostics**. Keep the camera still for 15 seconds, then move it and change the zoom. A settings match alone cannot confirm how a mod draws.
+- After removal, check **Diagnostics** for pending or incomplete cleanup. Sharpie waits for the actor to hide and leaves a slot alone if it changed owners. If the actor stays visible, leave GPose.
+- For a slow first stamp, check **Model loads**. It counts uncached model loads, records peak read and parse times, and counts loads over 16 ms. The measurements reset with the picker cache and exclude filenames.
+
+### Recovery on this PC
+
+Sharpie stores a local receipt for completed temporary actor copies. After an interruption, the next startup can remove files that still match both the recorded name and content fingerprints. Active sessions, modified or unfamiliar files, and older folders without receipts are skipped. A crash during a copy can leave a partial file behind. Recovery does not remove a Penumbra collection from a previous session.
+
+An unreadable permission profile starts with incoming painting blocked, private visibility and Face Sync off. Check **Access** before sharing again. On the first successful save, Sharpie keeps the damaged file beside the new profile for recovery. Keep both private. A blocked sync folder should leave Studio usable offline.
+
+If the server fails to finish the initial handshake within 30 seconds, Sharpie retries with a delay. Stamps made offline stay local. No new permission or network service is required.
+
 ## Testing GPose self-stamps
 
 **In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
-**New in 0.2.9.17** · Sharpie asks Glamourer to copy your current equipment and customization together. This includes hairstyle and color, facial settings, gear, dyes and visibility settings for weapons, hats, visors, ears and crests. A weapon hidden in Glamourer should stay hidden on the new actor.
+**Glamourer support from 0.2.9.17** · Sharpie asks Glamourer to copy your current equipment and customization together. This includes hairstyle and color, facial settings, gear, dyes and visibility settings for weapons, hats, visors, ears and crests. A weapon hidden in Glamourer should stay hidden on the new actor.
 
 Set your look before creating the actor. Sharpie takes one snapshot. To pick up later changes, remove the actor and create another. Glamourer is optional. If it is unavailable or locked, Sharpie uses the appearance copied from the game. Scaling and effects from other plugins may differ.
 
@@ -19,14 +38,14 @@ This is an experimental native actor. The built-in GPose character stays in plac
 3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Watch each stamp for 15 seconds with a still camera, then zoom in and out. Only the new actor should have stars.
 4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Mention any appearance differences, flicker or missing marks.
 
-**Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It cleans these up when you remove the actor or leave GPose. Original files stay unchanged.
+**Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It attempts to remove these when you remove the actor or leave GPose. A crash or a locked file can leave local copies behind. Original files stay unchanged.
 
 **Stampable actor** in Diagnostics shows setup progress and which skin textures were separate. A surface can still be blocked if it is shared during placement. The counters for private rendering below describe the built-in copy. A Sharpie-created actor uses the regular texture swap. A zero count for private draws is expected on that actor.
 
 ### Checking the appearance and ink
 
 - **Glamourer=full appearance accepted** means Glamourer accepted the request. Compare the actor with your character in the photo. You can still use the actor if Glamourer is unavailable or locked.
-- **Setup hair settings** compares the hairstyle and hair color on the drawn character at capture with the new actor at setup. A match cannot verify the actual hair mesh or texture. A difference gives the actor a short extra window to finish loading. If the settings still differ, Sharpie reports it and lets you stamp on verified skin.
+- **Setup** compares hair settings, customization, equipped armor and accessories, both dye channels and visibility settings. A difference gives the actor a short extra window to finish loading. If the settings still differ, Sharpie reports it and lets you stamp on verified skin. Compare hair meshes and hidden weapons visually.
 - To test the opposite setting, turn **Weapon Visible** on, then remove and recreate the actor. Switching clears your temporary self-stamps.
 - **Actor ink** counts rechecks that kept the existing images, images reattached after displacement and requests for a full rebuild. The counts alone cannot prove what was visible.
 - If the stamp flickers, copy the report during GPose while the actor is still present. Note whether it affected the cheek, the shoulder or both, and whether the camera or equipment changed. Keep names, local paths, character files and artwork private.

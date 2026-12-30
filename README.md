@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Start here for everyday drawing, sharing and [saving your work](#save-your-work). |
-| **Testing** | [0.2.9.17](testing/README.md) | Try the experimental [GPose actor](testing/GPose-testing.md). Penumbra is required for the actor. Glamourer is optional. |
+| **Testing** | [0.2.9.19](testing/README.md) | Try the experimental [GPose actor](testing/GPose-testing.md). Penumbra is required for the actor. Glamourer is optional. |
 
 Both channels use Sharpie’s custom Dalamud repository. Keep **one copy** enabled.
 
@@ -86,7 +86,7 @@ Use Dalamud for in-game updates. Each build below has its own matching source an
 | Channel | Package | Source | Verify |
 | --- | --- | --- | --- |
 | Official | [0.2.9.0 ZIP](release/SharpieStudio-0.2.9.0-dist.zip) | [Source](release/SharpieStudio-0.2.9.0-source.zip) | [SHA-256](release/SHA256SUMS) |
-| Testing | [0.2.9.17 ZIP](testing/SharpieStudio-0.2.9.17-dist.zip) | [Source](testing/SharpieStudio-0.2.9.17-source.zip) | [SHA-256](testing/SHA256SUMS) |
+| Testing | [0.2.9.19 ZIP](testing/SharpieStudio-0.2.9.19-dist.zip) | [Source](testing/SharpieStudio-0.2.9.19-source.zip) | [SHA-256](testing/SHA256SUMS) |
 
 [Build instructions](release/README.md#build-and-verify) · [Previous versions and matching source](ARCHIVE.md)
 

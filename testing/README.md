@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.17</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.19</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,11 +12,13 @@
 
 **Testing adds an experimental way to stamp yourself in Group Pose.** Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
 
+**New in 0.2.9.19** · A short redraw gives the actor time to recover. Sharpie rechecks the actor before removal, retries stalled sync connections and preserves unreadable permissions when you save new choices. See the [inspection checklist](GPose-testing.md#what-to-inspect) and [local recovery details](GPose-testing.md#recovery-on-this-pc).
+
 ## Get the update
 
 1. Save your drawing and leave GPose. Reloading clears temporary stamps.
 2. Follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio and update. If you already use the [separate Testing feed](pluginmaster.json), update there instead. Keep one copy enabled.
-3. Open `/sharpie` and check for **Testing 0.2.9.17**. For the regular build, see [Official 0.2.9.0](../release/README.md).
+3. Open `/sharpie` and check for **Testing 0.2.9.19**. For the regular build, see [Official 0.2.9.0](../release/README.md).
 
 ## Testing GPose self-stamps
 
@@ -25,7 +27,7 @@ Set your look first. This build asks Glamourer for a single snapshot of equipmen
 | Step | What to look for |
 | --- | --- |
 | 1. In normal play, put a dot on your cheek and one on an exposed shoulder. | Both dots should be visible before entering GPose. |
-| 2. Enter GPose and check the built-in character. In **Draw**, select yourself and click **Create stampable actor**. | Check the existing dots on the **new actor** before adding any ink. Compare hair, outfit, dyes, hat, visor and weapon visibility. |
+| 2. Enter GPose and check the built-in character. In **Draw**, select yourself and click **Create stampable actor**. | Check the existing dots on the **new actor** before adding any ink. Compare hair, outfit, dyes, hat, visor and weapon visibility with the setup line in **Diagnostics**. |
 | 3. Add a small star beside each dot. Hide the UI and move the camera. | The stars should stay on the new actor. Watch for flicker for 15 seconds at two zoom levels. |
 | 4. Select **Remove stampable actor** or leave GPose. | The extra actor and its stars should disappear. Check the original dots and their timers. |
 
@@ -50,6 +52,7 @@ Open **Diagnostics** while the issue is happening. Use **Refresh**, then **Copy 
 | Symptom | Useful details |
 | --- | --- |
 | Missing ink or flicker | **Stampable actor**, **GPose Render Inspector**, face or body, which character you checked, and whether old dots or new stars disappeared |
+| Slow first stamp | **Model loads** and **Last stamp**, including read and parse times |
 | Missing friend | **Pairing** during the issue and after recovery, plus what each player saw |
 | Mirroring or conversion issue | **Last face scan** or **Last body scan**, with the affected side and any shading changes |
 | Marks missing after travel | Counts before and after the area change, remaining timers and whether the wearer stayed connected |
@@ -90,7 +93,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.9.17** · [Plugin ZIP](SharpieStudio-0.2.9.17-dist.zip) · [Matching source](SharpieStudio-0.2.9.17-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.9.19** · [Plugin ZIP](SharpieStudio-0.2.9.19-dist.zip) · [Matching source](SharpieStudio-0.2.9.19-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
