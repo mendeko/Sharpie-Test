@@ -10,15 +10,20 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing adds an experimental way to stamp yourself in Group Pose.** Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
+**Official 0.2.10.0 now includes this preview’s features and fixes.** The dedicated Testing feed remains available for future previews. Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
 
 **New in 0.2.9.19** · A short redraw gives the actor time to recover. Sharpie rechecks the actor before removal, retries stalled sync connections and preserves unreadable permissions when you save new choices. See the [inspection checklist](GPose-testing.md#what-to-inspect) and [local recovery details](GPose-testing.md#recovery-on-this-pc).
 
 ## Get the update
 
-1. Save your drawing and leave GPose. Reloading clears temporary stamps.
-2. Follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio and update. If you already use the [separate Testing feed](pluginmaster.json), update there instead. Keep one copy enabled.
-3. Open `/sharpie` and check for **Testing 0.2.9.19**. For the regular build, see [Official 0.2.9.0](../release/README.md).
+Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
+
+- **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.0**.
+- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.9.19**. The regular repository offers previews only when a newer Testing build is available.
+
+```text
+https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
+```
 
 ## Testing GPose self-stamps
 

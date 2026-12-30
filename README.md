@@ -7,16 +7,22 @@
   <a href="#install-in-dalamud">Install</a> ·
   <a href="release/README.md">Studio guide</a> ·
   <a href="#sharing--privacy">Privacy</a> ·
+  <a href="release/GPose-testing.md">GPose</a> ·
   <a href="testing/README.md">Testing</a> ·
   <a href="#downloads">Downloads</a>
 </p>
 
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
-| **Official** | [0.2.9.0](release/README.md) | Start here for everyday drawing, sharing and [saving your work](#save-your-work). |
-| **Testing** | [0.2.9.19](testing/README.md) | Try the experimental [GPose actor](testing/GPose-testing.md). Penumbra is required for the actor. Glamourer is optional. |
+| **Official** | [0.2.10.0](release/README.md) | Recommended for everyday use. Includes [GPose](release/README.md#stamp-yourself-in-gpose), Fill, Write and the latest fixes. |
+| **Testing** | [0.2.9.19](testing/README.md) | The previous preview remains on its separate feed. Its features are now in Official. |
 
-Both channels use Sharpie’s custom Dalamud repository. Keep **one copy** enabled.
+## What’s new in 0.2.10.0
+
+- **Stamp in Group Pose.** In **Draw**, select yourself and choose **Create stampable actor**. Penumbra is required for this optional actor. Glamourer can copy your look. [Read the GPose guide](release/GPose-testing.md).
+- **Keep photo stamps in the scene.** New GPose artwork stays local and clears when you leave. Painting on another player still requires permission.
+- **Draw with Fill and Write.** Black ink starts on Lilac paper. Choose **Paper → Midnight** to return to the dark canvas.
+- **Check your setup.** This release improves face conversion checks, actor redraws, sync reconnection and settings recovery. [Diagnostics](release/README.md#diagnostics) helps identify missing ink or slow model loads.
 
 ## Install in Dalamud
 
@@ -26,7 +32,7 @@ Both channels use Sharpie’s custom Dalamud repository. Keep **one copy** enabl
    https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/pluginmaster.json
    ```
 
-2. **Save your drawing before updating.** In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Leave **Receive plugin testing versions** off for Official. To try GPose, follow the [Testing instructions](testing/README.md#get-the-update).
+2. **Save your drawing and leave GPose before updating.** In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Leave **Receive plugin testing versions** off for Official. If you use the separate Testing feed, switch to the regular address above for Official. Keep one copy enabled.
 3. Open `/sharpie`. On first use, choose **Stay offline** or review the privacy notice before enabling sync. In **Draw**, select yourself, draw a shape and choose **Stamp**. Press **Esc** to stop placing it.
 
 Reloading Sharpie ends the current session and clears temporary marks. Saved privacy and Face Sync choices carry over on the same character and PC.
@@ -54,7 +60,7 @@ In **Convert & Export**, choose what you want to save. Each option lets you brow
 | Change who can see or paint on me | [Access and viewer settings](release/README.md#who-can-see-stamps-on-me) |
 | Remove a stamp or withdraw one I placed | [Requests and marks](release/README.md#requests-and-marks) |
 | Fix a stamp appearing on both cheeks or arms | [Face and body conversion](release/README.md#when-stamps-show-on-both-sides) |
-| Test a stamp in GPose | [Testing guide](testing/README.md#testing-gpose-self-stamps) |
+| Stamp in GPose | [Create a stampable actor](release/README.md#stamp-yourself-in-gpose) |
 
 ## Sharing & Privacy
 
@@ -85,7 +91,7 @@ Use Dalamud for in-game updates. Each build below has its own matching source an
 
 | Channel | Package | Source | Verify |
 | --- | --- | --- | --- |
-| Official | [0.2.9.0 ZIP](release/SharpieStudio-0.2.9.0-dist.zip) | [Source](release/SharpieStudio-0.2.9.0-source.zip) | [SHA-256](release/SHA256SUMS) |
+| Official | [0.2.10.0 ZIP](release/SharpieStudio-0.2.10.0-dist.zip) | [Source](release/SharpieStudio-0.2.10.0-source.zip) | [SHA-256](release/SHA256SUMS) |
 | Testing | [0.2.9.19 ZIP](testing/SharpieStudio-0.2.9.19-dist.zip) | [Source](testing/SharpieStudio-0.2.9.19-source.zip) | [SHA-256](testing/SHA256SUMS) |
 
 [Build instructions](release/README.md#build-and-verify) · [Previous versions and matching source](ARCHIVE.md)

@@ -1,12 +1,108 @@
-# Sharpie Studio 0.2.9.0
+# Sharpie Studio 0.2.10.0
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE) · [Release notice](../NOTICE.md)
 
-[Install](../README.md#install-in-dalamud) · [Quick start](#quick-start) · [Placement](#placement-controls) · [Permissions](#requests-and-marks) · [Diagnostics](#diagnostics) · [Build and verify](#build-and-verify) · [Testing](../testing/README.md)
+[Install](../README.md#install-in-dalamud) · [Quick start](#quick-start) · [GPose](#stamp-yourself-in-gpose) · [Placement](#placement-controls) · [Permissions](#requests-and-marks) · [Diagnostics](#diagnostics) · [Build and verify](#build-and-verify) · [Testing](../testing/README.md)
+
+## What’s new in 0.2.10.0
+
+In GPose, select yourself in **Draw** and choose **Create stampable actor**. Penumbra provides a temporary collection for the extra actor. Glamourer can copy your current look. New photo stamps stay in your local GPose scene and disappear when you leave. You can also try **Fill** and **Write** on Lilac paper, check appearance and model loading in **Diagnostics**, and use the updated face conversion checks.
+
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.0** after the update. Keep one copy enabled.
+
+### What to inspect
+
+- Cancel during actor setup. Wait for cleanup to finish, then create the actor again. A short redraw can pause the actor for up to two seconds. If its identity or Penumbra collection changes, Sharpie stops using it.
+- Check existing marks on the extra actor before placing new ones. Compare the on-screen result against the setup checks in **Diagnostics**. Keep the camera still for 15 seconds, then move it and change the zoom. A settings match alone cannot confirm how a mod draws.
+- After removal, check **Diagnostics** for pending or incomplete cleanup. Sharpie waits for the actor to hide and leaves a slot alone if it changed owners. If the actor stays visible, leave GPose.
+- For a slow first stamp, check **Model loads**. It counts uncached model loads, records peak read and parse times, and counts loads over 16 ms. The measurements reset with the picker cache and exclude filenames.
+
+### Recovery on this PC
+
+Sharpie stores a local receipt for completed temporary actor copies. After an interruption, the next startup can remove files that still match both the recorded name and content fingerprints. Active sessions, modified or unfamiliar files, and older folders without receipts are skipped. A crash during a copy can leave a partial file behind. Recovery does not remove a Penumbra collection from a previous session.
+
+An unreadable permission profile starts with incoming painting blocked, private visibility and Face Sync off. Check **Access** before sharing again. On the first successful save, Sharpie keeps the damaged file beside the new profile for recovery. Keep both private. A blocked sync folder should leave Studio usable offline.
+
+If the server fails to finish the initial handshake within 30 seconds, Sharpie retries with a delay. Stamps made offline stay local. No new permission or network service is required.
+
+## Stamp yourself in GPose
+
+**In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
+
+**Optional Glamourer support** · Sharpie asks Glamourer to copy your current equipment and customization together. This includes hairstyle and color, facial settings, gear, dyes and visibility settings for weapons, hats, visors, ears and crests. A weapon hidden in Glamourer should stay hidden on the new actor.
+
+Set your look before creating the actor. Sharpie takes one snapshot. To pick up later changes, remove the actor and create another. Glamourer is optional. If it is unavailable or locked, Sharpie uses the appearance copied from the game. Scaling and effects from other plugins may differ.
+
+This is an experimental native actor. The built-in GPose character stays in place. The new actor may differ in pose, scaling or appearance. Save your drawing before updating. If the client becomes unstable or a mark lands on the wrong character, leave GPose and disable Sharpie until the problem is resolved.
+
+1. If you use Glamourer, choose a distinctive hairstyle and color, then turn off **Weapon Visible**. Note the hat, visor, ears and crest settings. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
+2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Compare the hair, face, outfit, dyes and visibility settings. Check that the weapon stays hidden. Check the two dots on the **new actor** before stamping. Note which dots appeared.
+3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Watch each stamp for 15 seconds with a still camera, then zoom in and out. Only the new actor should have stars.
+4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Mention any appearance differences, flicker or missing marks.
+
+**Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It attempts to remove these when you remove the actor or leave GPose. A crash or a locked file can leave local copies behind. Original files stay unchanged.
+
+See the [GPose test guide](GPose-testing.md).
+
+### Renderer notes for developers
+
+The optional [Glamourer state API](https://github.com/Ottermandias/Glamourer.Api/blob/7882fb189af1320e09bff62418975c32f304dcd2/IpcSubscribers/State.cs#L63-L139) supplies the player's appearance. Sharpie requests [Once, Equipment and Customization](https://github.com/Ottermandias/Glamourer.Api/blob/7882fb189af1320e09bff62418975c32f304dcd2/Enums/ApplyFlag.cs) for the verified actor after Penumbra assignment and the first draw. The snapshot stays in memory during setup. Before replay, Sharpie waits for consecutive stable checks of the skin and drawn appearance. Requesting [both categories](https://github.com/Ottermandias/Glamourer/blob/2a0fb8f1fa66efe0fde307a08a4b3d485437f745/Glamourer/Designs/ApplicationCollection.cs#L47-L60) preserves visibility settings that the equipment-only filter discarded. The actor can keep its existing painted images when every binding passes ownership, slot, layout and source checks.
+
+The optional actor uses FFXIVClientStructs to create one client character. The [Slappy actor lifecycle](https://github.com/CandyAppleUwU/SlappyGrabby/blob/38d1214e82043a4cb69339d6e4b3413a0ddcfb70/source/Actors.cs#L237-L288) informed the independent appearance setup. Sharpie verifies the original GPose link and a separate actor identity before requesting a temporary Penumbra collection. The original wearer continues to own the mark list. Only a verified base map on the new actor can receive the regular swap. Removal hides the actor before releasing its slot and collection.
+
+The built-in GPose copy retains the earlier experimental rendering path. It pairs FFXIVClientStructs’ OnRenderMaterial with a second model lookup. The call contract follows the [Penumbra renderer integration](https://github.com/xivdev/Penumbra/blob/422fafdefe80777f737b14c226ca281c20147dfd/Penumbra/Interop/Hooks/PostProcessing/ShaderReplacementFixer.cs), its [payload definition](https://github.com/xivdev/Penumbra/blob/422fafdefe80777f737b14c226ca281c20147dfd/Penumbra/Interop/Structs/ModelRendererStructs.cs) and [Penumbra.GameData](https://github.com/Ottermandias/Penumbra.GameData/blob/35b21cfaee7a3036c0475861f7ee4178ea28a278/Signatures.cs). The second call is experimental. Its exact role in skin rendering needs in-game confirmation.
+
+Sharpie checks for one matching call site and a distinct target in the game code. It uses only the two leading payload pointers. A missing or ambiguous match stops private rendering. Each call checks the current photo model, mesh resource and captured material inputs. A private view lasts for one call. No shared material array or texture handle is edited. The tests exercise a second lookup after the first returns, changed pose and material data, shared body pieces, separate character models and exhausted temporary storage.
+
+## GPose stamps stay in the photo
+
+Only you see stamps you place in GPose. You can paint a verified photo copy of yourself or a friend who allows it. Your friend can stay in normal play or open a separate GPose session. Each photographer has their own temporary stamps.
+
+- **Before you start**, check that everyone taking photos has Official 0.2.10.0 or newer, or Testing 0.2.9.5 or newer. Earlier builds can still send stamps from GPose. Marks sent before this update follow the usual removal and expiry rules.
+- **During GPose**, regular marks still follow normal sharing, visibility and expiry. New photo stamps stay off the relay and out of stamp PNG and skin PMP exports. Imported artwork stays on your own character.
+- **Ask First** still sends a permission request. One approval covers one placement. The existing permission can take up to two minutes to close. Watch the **Ask again** countdown. An approval can expire or be revoked while you take photos.
+- **When you exit**, Sharpie removes the temporary stamps. Your screenshots and drawing canvas are separate. Losing a connection, changing actors or losing access can clear photo stamps earlier.
+
+## GPose actor matching
+
+If you saw **Actor unverified**, try ordinary GPose again with Penumbra enabled. Sharpie can now verify a direct photo copy even when some character details are missing. Conflicting details and ambiguous copies still block painting. The original player keeps control of painting permissions.
+
+Check an existing mark before placing a new stamp. Try a redraw and confirm the mark returns once. If you still see **GPOSE-001**, open **Diagnostics** and look for **GPose matches**, **Photo details** and **GPose skipped**. See the [GPose test guide](GPose-testing.md) for details.
+
+## Black ink on Lilac paper
+
+**Draw** opens with black ink on soft Lilac paper. Choose **Paper → Midnight** for the original dark canvas. Paper only changes your view. Your stamps, saved drawings and PNGs keep their transparent areas.
+
+Thanks to [Chomuqo](https://github.com/Chomuqo) for [Fill, Write and black ink](https://github.com/mendeko/Sharpie-Test/pull/9).
+
+- **Fill**. Draw a closed shape on one layer. Select a color, choose **Fill** and click inside. Outlines on other layers let ink through.
+- **Write**. Type one line, hover over the canvas to preview it and scroll to resize. Click to place the lettering as ink. Sharpie uses Segoe Print on Windows and shrinks long lines to fit.
+
+Both tools use your current color and opacity. **Undo** removes one fill or line at a time. To change a line, undo it, edit the text and click again.
+
+## Try Group Pose
+
+See the [GPose test guide and diagnostic codes](GPose-testing.md).
+
+For this experimental build, use Penumbra and a regular Group Pose first. Sharpie checks Penumbra’s read-only parent information against the original player and the character in the photo. If a link is missing or ambiguous, the actor stays unavailable. A shared skin texture also prevents placement. Extra actors created with pose tools may have no verified player.
+
+1. Before you enter, place a small cheek stamp and a separate shoulder stamp on yourself. Check their positions and the mark count.
+2. Enter GPose. If Sharpie is hidden, open it with `/sharpie`. Check the two existing marks before adding another. Move the camera, change expression and take a screenshot with Sharpie closed.
+3. Open **Draw**, select your character and use **Stamp** on exposed skin. Repeat with a paired, consenting friend. Check Always Allow and Ask First separately. Try revoking permission while aiming. Imported artwork stays on your character.
+4. Confirm only the photographer sees the new stamp. Leave GPose. Wait a few seconds, refresh **Diagnostics** and compare **Before**, **During** and **After**. Check that the original timer is still running and each approved stamp appears once.
+5. If you use pose tools, repeat with each tool separately. Check camera movement, a duplicate actor, a redraw, a disconnect and a hand covering a cheek. Stop if a mark moves to another person.
+
+The GPose report counts local texture attachments. A paired player needs to check their own screen to confirm what they see. Camera and bone changes are sampled while aiming. Diagnostics retain the latest session in memory until another session or logout. No pose data is sent to the relay.
+
+## Face scans and pairing
+
+If Sharpie could paint your face but stopped at a texture edge during conversion, try a new face scan. The converter checks the edges of the base color, normal and mask separately. When a layout is already active, a green message tells you where you can draw. You can keep using your existing layout.
+
+Try a small arrow on one cheek. Turn your head, blink, smile and zoom out. Check that the arrow stays on one side and that the skin and shading still look right. If the scan stops, copy **Last face scan** from **Diagnostics**. If someone disappears from the target list, refresh Diagnostics while it is happening and look for **Pairing**.
 
 ## Choose where to save
 
-Save your drawing before updating. Reloading Sharpie clears temporary stamps. Your privacy and Face Sync choices from Official 0.2.8.0 or Testing 0.2.8.1 carry over on the same character and PC.
+Save your drawing before updating. Reloading Sharpie clears temporary stamps. Your privacy and Face Sync choices from Official 0.2.9.0 or Testing 0.2.9.3 carry over on the same character and PC.
 
 In **Convert & Export**, choose **Save stamps as PNG**, **Export stamped skin** or **Face & body conversion**. Each opens **Save As** when you’re ready to save. Conversions help when a stamp appears on both sides. They create separate Penumbra mods and leave your source files untouched.
 
@@ -93,7 +189,9 @@ A face or body mod can leave an empty mesh with named parts after removing geome
 
 In **Diagnostics**, `emptySkipped` counts the empty meshes left intact and `emptySubmeshes` counts their verified parts. `unusedBoneRanges` counts references beyond the bone map on those empty parts. If the scan says **Ready**, you can save the PMP. If a part still lists geometry, the report gives its mesh and part number, the record in the model’s submesh table and the index count. A stopped scan leaves the original files untouched.
 
-- UVs can have rounding errors up to 1/1024. On distant face models only, the converter can snap overshoot of up to 0.28% to the original edge when repeat sampling is unconfirmed. Check for a visible change when zooming out if the report includes `lodEdge=snapped`. Moving a whole texture tile or crossing its edge requires verified repeat sampling on the base, normal and mask. A crossing of up to 5% per edge can use a repeated border on each cheek. All detail levels and maps use the same layout.
+- UVs can have rounding errors up to 1/1024. On distant face models only, the converter can snap overshoot of up to 0.28% to the original edge when repeat sampling is unconfirmed. Check for a visible change when zooming out if the report includes `lodEdge=snapped`. Moving a whole texture tile still requires verified repeat sampling on all three maps. Body conversion keeps the same repeat requirement for crossings.
+- On a face, a crossing of up to 5% past the original tile can use a separate border for each map. Repeat copies the opposite edge. Mirror reflects nearby pixels. Clamp extends the last pixel. Sharpie needs a verified mode on both axes of each map. Different modes across the two axes, unknown settings and conflicting bindings cannot authorize the new border. All detail levels, including expression vertices, share one layout.
+- For a compressed map needing a reflected or clamped border, Sharpie decodes the retained levels into BGRA8 pixels in the new PMP. The package can be larger. Maps with repeat borders keep their original compression. Sharpie leaves the source files alone.
 - Borders take extra space. Each affected axis grows by 12.5% on top of the usual two copies. Preparation stops if the output would exceed 8192 pixels on either axis, split a pixel or compressed block at full resolution, or exceed the memory budget. For example, a 4096-pixel-wide map has no room for a horizontal border.
 - **Recovered at full resolution** means the face or body copy kept the full-size image. Some smaller versions of the base color, normal or mask texture were missing, incomplete or had invalid offsets. Sharpie keeps the consecutive usable levels before the first problem on each map. It copies only whole pixels and compression blocks. If the scan says **Ready**, you can save the PMP. Check the shading when you zoom out. An unreadable full-size image, invalid header or ambiguous material still stops preparation. Original files stay untouched.
 
@@ -110,6 +208,8 @@ The report includes the target type, any placement restrictions, the last aimed 
 - **Compatibility summary** shows whether Sharpie found one usable face material and any body skin on your current character. A verified material still needs a usable mesh. A converter scan checks the model and all three maps.
 - **Current face materials** lists each loaded section, the shader category, texture count, binding and any rejection. The usual primary material ends in `_fac_a.mtrl`. Custom names need additional evidence from the active skin, base texture and model. Eye, teeth and accessory labels are hints.
 - **Tagged face maps** indicates that Sharpie recognized an identifier after a face map’s role. Check the primary section for **base verified**. A missing resource or binding (`FACE-BIND-003`) can recover after loading. Conflicting assignments (`FACE-BIND-004`) and unrecognized declarations (`FACE-BIND-008`) need a closer look at the material. Use **Copy full report** to share the result without file names.
+- **Map edges** lists each face texture’s edge mode and the source of the check. **UV edge** shows the affected detail level, mesh, coordinate limits and counts for vertices and expression references. Look for `edgeHandling=per-map` when a new border is prepared.
+- **Pairing** shows which providers responded, how many entries matched players, how many pairs Sharpie linked, how many it found in range and how many other targets appeared. Paint permission is a separate count. If you use only one provider, the other can show **no response**. These counts stay local unless you share the report.
 - **Recent failures** keeps the latest six unsuccessful actions in memory, newest first. A later successful stamp leaves these codes available. Compare the code under **Last face scan** with the current materials after a redraw.
 - **Target at click** shows the selected surface, whether the cursor crossed any projected face triangles, how many face samples got ink and whether a face texture was applied. Sharpie can detect some texture replacements and reattachments while a mark is active. It cannot confirm the pixels you see in game.
 - **Draw changes** are sampled twice a second while Studio is open and checked during conversion. Model, material or texture changes can occur together. Face scans and saves retry missing model or texture data up to five times over about two seconds. A changed scan still requires a rescan. Competing face materials and conflicting samplers block conversion.
@@ -140,7 +240,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 **Troubleshooting.** After a placement attempt, use **Draw → Diagnostics → Copy full report** at the bottom of the window. The stamp section includes the version, placement stage, texture dimensions, coordinate ranges, how the sampler was identified, the pixel source, skipped hair sections, sample counts, input mode and timings. Copying puts it on your clipboard. Sharpie does not send it. No character names, file paths, keys or artwork are included.
 
-**Version check.** Official 0.2.9.0 uses the same body sync format as Official 0.2.7.0. Face Sync needs a compatible service and clients. Older versions can still exchange ordinary body stamps. Reloading the plugin ends the current session.
+**Version check.** Official 0.2.10.0 uses the same face and body sync formats as Official 0.2.9.0 and Testing 0.2.9.19. Face Sync needs a compatible service and clients. Older versions can still exchange ordinary body stamps. Reloading the plugin ends the current session.
 
 **Try it with a friend.** Place a stamp with permission, wait for acceptance and have the artist leave the area. Have the connected wearer enter a venue, then meet up again. When the artist comes back, let the character finish loading. Check that the stamp stays visible, appears once under **Marks** and has its original time left. Remove it and check that it stays gone after another redraw.
 
@@ -182,8 +282,8 @@ The sync service delivers eligible projected artwork. Sharpie applies import res
    https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/pluginmaster.json
    ```
 
-2. In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Use the regular repository above and turn off **Receive plugin testing versions** for Official. If you use the separate Testing feed, switch to the regular address to receive Official updates. Keep one copy enabled.
-3. Once your character is in the world, type `/sharpie` and check the title for **0.2.9.0**. Use the arrow beside **X** to collapse the window. You can continue placing a stamp while collapsed. Press **Esc** while aiming in the game world to stop.
+2. In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Use the regular repository above and leave **Receive plugin testing versions** off for Official. Keep one copy enabled.
+3. Once your character is in the world, type `/sharpie` and check the title for **0.2.10.0**. Use the arrow beside **X** to collapse the window. You can continue placing a stamp while collapsed. Press **Esc** while aiming in the game world to stop.
 
 Studio starts closed. Type `/sharpie` to return to your last tab with your last layout, collapsed or expanded. Type it again or click **X** to close. Studio hides during area changes. Logging out or reloading the plugin closes it until you open it again.
 
@@ -215,7 +315,7 @@ With the option on, Sharpie sends temporary codes for your blocked players to th
 
 Changes can affect existing shared marks immediately. Previously private self-stamps are never replayed. Imports always stay private. Choosing a viewer grants no permission to paint.
 
-Official 0.2.9.0 and Testing 0.2.8.1 share the same sync service. If a friend is missing, compare version numbers and check that both players enabled sync.
+Official 0.2.10.0 and Testing 0.2.9.19 share the same sync service. If a friend is missing, compare version numbers and check that both players enabled sync.
 
 ## Save stamps as PNG
 
@@ -336,6 +436,6 @@ Each body holds up to 13 marks, including pending artwork. The sync service supp
 
 Use Bash with .NET SDK 10, NuGet package access or a populated cache, curl, sha256sum, zip and unzip. Set DALAMUD_HOME to an absolute directory containing matching Dalamud API 15 files, or the script will download and verify the pinned distribution. Run `bash build.sh` from the extracted folder. The out folder receives the compiled plugin, its manifest, license notices, a distribution ZIP and checksums. The packaged plugin uses a fixed revision of the quill icon. The installed plugin shows the /sharpie command in Dalamud’s command list.
 
-The offline checks use generated test data and simulated events. They cover browsing folders, custom filenames, invalid paths, cancelled conversions and simultaneous saves. They build and reread face and body PMP archives, verify private material references and shared texture sheets, project stamps on both sides, and check cancellation and changed equipment. They cover doubled face textures, repeated borders, recovery of lower base, normal and mask levels, duplicated seam vertices, expression replacements across detail levels, original and converted projections, layout matching, mixed face and body packets and privacy checks. They exercise face material selection, joint transforms, cross-sheet painting, local privacy, export and redraw handling. Live facial animations and mod compatibility still need in-game verification. No live sync calls are made. They check automatic targeting, saved Face Sync choices, approvals and withdrawals during travel, original deadlines, startup, installer buttons, command handling, loading screens, logout, placement, scaling, rotation, controls, texture sharing, redraw detection, body slot selection after a skin change, UV seams, resampling, image transforms, saved ink, permissions, request behavior, mark management, message encoding and TEX/PMP output. Live testing still needs FFXIV, Windows audio, actual pairing, the service and Penumbra. Try a rotated asymmetric mark on yourself first. Then test an incoming request with the main window closed, review a deferred request and try a new skin copy.
+The offline checks cover local photo placement, one-time grants, revocation, export restrictions, cleanup and ordinary sync. They use generated test data and simulated events. They check paper contrast, fill boundaries, lettering masks, undo, GPose actor matching, access changes and diagnostic reporting. Actual font rendering tests run on Windows. They cover browsing folders, custom filenames, invalid paths, cancelled conversions and simultaneous saves. They build and reread face and body PMP archives, verify private material references and shared texture sheets, project stamps on both sides, and check cancellation and changed equipment. They cover doubled face textures, repeated, mirrored and clamped borders, recovery of lower base, normal and mask levels, duplicated seam vertices, expression replacements across detail levels, original and converted projections, layout matching, mixed face and body packets and privacy checks. They exercise face material selection, joint transforms, cross-sheet painting, local privacy, export and redraw handling. Live facial animations and mod compatibility still need in-game verification. No live sync calls are made. They check automatic targeting, saved Face Sync choices, approvals and withdrawals during travel, original deadlines, startup, installer buttons, command handling, loading screens, logout, placement, scaling, rotation, controls, texture sharing, redraw detection, body slot selection after a skin change, UV seams, resampling, image transforms, saved ink, permissions, request behavior, mark management, message encoding and TEX/PMP output. Live testing still needs FFXIV, Windows audio, actual pairing, the service and Penumbra. Try a rotated asymmetric mark on yourself first. Then test an incoming request with the main window closed, review a deferred request and try a new skin copy.
 
 Back up your INK2 files before using versions older than 0.2.5.0. Those versions skip INK2 files and may have different import restrictions. See [LICENSE](../LICENSE) and [the release notice](../NOTICE.md) for redistribution information.
