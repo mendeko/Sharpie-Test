@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.8",
+    "TestingAssemblyVersion": "0.2.9.9",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.8-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. GPose can now stamp your own skin when the photo copy has a separate handle for the same image. Shared-only textures still stop with GPOSE-005. Try your shoulder and cheek and check GPose self stamp in Diagnostics."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.9-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. GPose diagnostics now explain shared textures and compare existing marks with new stamps on you and a friend. GPOSE-005 can still block placement. After exiting GPose, use Diagnostics → Copy full report."
   }
 ]

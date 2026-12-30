@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.8</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.9</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,13 +12,15 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.8**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.9**. Official stays on **0.2.9.0**.
 
-## Testing GPose self-stamps
+## Testing GPose diagnostics
 
-Sharpie now checks for a separate skin texture handle on your verified GPose copy. If the copy has its own handle for the same image, Sharpie can use the normal skin renderer. **GPOSE-005** still stops a stamp when the only handle is shared or ownership is unclear. The screen overlay stays removed.
+This update helps explain why you can sometimes stamp a friend in GPose while your own character gets **GPOSE-005**. Sharpie still stops when it can’t isolate the photo texture. Stamping and access rules stay the same.
 
-Save your drawing before updating. Check an existing mark first. In GPose, try a small stamp on your shoulder and another on your cheek. Check a saved screenshot, then leave GPose. The new stamps should disappear and your earlier marks should return. If a stamp fails, copy **GPose self stamp** and **GPose binding** from Diagnostics after each attempt.
+1. Save your drawing before updating. After updating, place a small mark on yourself in normal play.
+2. Enter GPose. Check whether the old mark is visible. Try a new stamp on your shoulder, then on your cheek. If a friend allows it, try the same spots on their photo copy. A solo test works too.
+3. Exit GPose. Wait a few seconds for your character to return. Open **Diagnostics** and use **Copy full report**. If the report says **Checking exit**, choose **Refresh** after a few seconds. One report covers both attempts. Include a short note about which marks you actually saw.
 
 ## GPose stamps stay in the photo
 
@@ -210,7 +212,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.8** · [Plugin ZIP](SharpieStudio-0.2.9.8-dist.zip) · [Matching source](SharpieStudio-0.2.9.8-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.9** · [Plugin ZIP](SharpieStudio-0.2.9.9-dist.zip) · [Matching source](SharpieStudio-0.2.9.9-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

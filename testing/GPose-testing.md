@@ -1,22 +1,25 @@
-# Sharpie Studio 0.2.9.8 · GPose test guide
+# Sharpie Studio 0.2.9.9 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
-## Testing GPose self-stamps
+## Testing GPose diagnostics
 
-Sharpie now checks for a separate skin texture handle on your verified GPose copy. If the copy has its own handle for the same image, Sharpie can use the normal skin renderer. **GPOSE-005** still stops a stamp when the only handle is shared or ownership is unclear. The screen overlay stays removed.
+This update helps explain why you can sometimes stamp a friend in GPose while your own character gets **GPOSE-005**. Sharpie still stops when it can’t isolate the photo texture. Stamping and access rules stay the same.
 
-Save your drawing before updating. Check an existing mark first. In GPose, try a small stamp on your shoulder and another on your cheek. Check a saved screenshot, then leave GPose. The new stamps should disappear and your earlier marks should return. If a stamp fails, copy **GPose self stamp** and **GPose binding** from Diagnostics after each attempt.
+1. Save your drawing before updating. After updating, place a small mark on yourself in normal play.
+2. Enter GPose. Check whether the old mark is visible. Try a new stamp on your shoulder, then on your cheek. If a friend allows it, try the same spots on their photo copy. A solo test works too.
+3. Exit GPose. Wait a few seconds for your character to return. Open **Diagnostics** and use **Copy full report**. If the report says **Checking exit**, choose **Refresh** after a few seconds. One report covers both attempts. Include a short note about which marks you actually saw.
 
-### How to read the results
+### Reading the GPose section
 
-- **GPose self stamp** reports a new placement. **GPose self replay** reports existing artwork separately. A native attachment confirms that the plugin attached the texture locally. Check the actual image in game.
-- **original shares=yes** means your original character also references the declared texture. **others=detected** flags a separate owner or conflicting swap. **others=unknown** means the scan was incomplete.
-- **binding=standard** uses the usual skin texture. **binding=separate sampler** means the game supplied a separate handle for the photo model. **native via separate handle** confirms the stamp used it.
-- **no separate handle** means Sharpie found no verified alternative. **unsafe alternate** means the ownership checks rejected a candidate. Both leave the shared texture untouched. A permission change will not fix a shared texture.
-- The report keeps the latest comparison for you and one for another player. Save the shoulder results before trying the cheek. If a friend allows it, try the same spot on their character as a control. Keep character names and artwork out of bug reports.
+- **GPose binding** compares the original character with the photo copy. Each surface keeps its latest attempt for you and for another player. **Self replay** covers attempts to display existing marks separately.
+- **Material** is the live instance. **Resource** is its material definition. **Sampler** is a live texture entry. **Handle**, **kernel** and **GPU** distinguish the texture reference, the game texture object and the underlying graphics image. Two different handles can point to the same image.
+- **Slot usage** shows where Sharpie found a reference. **Live unnamed** means an entry points at the handle but lacks a role label. A resource listing alone cannot prove which image the model draws. **Unseen** means the selected reference was absent in that slot. A separate match by image is labeled explicitly.
+- **Isolation** explains the check that passed or stopped the stamp. **Unknown** means the evidence was missing. **Multiple** means there was more than one match. Neither authorizes a swap.
+- **GPose comparison** pairs only the same surface on you and another player. **Not sampled** is normal during a solo test. **Applied** means Sharpie attached a texture locally. Check the result in the game.
+- **GPose resources** tracks changes to your original and photo models, materials and texture bindings over time. A gap means a previously seen draw became unavailable at a sample. Brief changes between samples can be missed. After exit, the report compares the original draw with its entry state. It never prints native addresses or identifiers.
 
 ## GPose stamps stay in the photo
 
