@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.3</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.4</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,7 +12,13 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.3**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.4**. Official stays on **0.2.9.0**.
+
+## GPose actor matching
+
+If you saw **Actor unverified**, try ordinary GPose again with Penumbra enabled. Sharpie can now verify a direct photo copy even when some character details are missing. Conflicting details and ambiguous copies still block painting. The original player keeps control of painting permissions.
+
+Check an existing mark before placing a new stamp. Try a redraw and confirm the mark returns once. If you still see **GPOSE-001**, open **Diagnostics** and look for **GPose matches**, **Photo details** and **GPose skipped**. See the [GPose test guide](GPose-testing.md) for details.
 
 ## Black ink on Lilac paper
 
@@ -189,7 +195,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.3** · [Plugin ZIP](SharpieStudio-0.2.9.3-dist.zip) · [Matching source](SharpieStudio-0.2.9.3-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.4** · [Plugin ZIP](SharpieStudio-0.2.9.4-dist.zip) · [Matching source](SharpieStudio-0.2.9.4-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.3",
+    "TestingAssemblyVersion": "0.2.9.4",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.3-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. Try GPose on yourself or a paired friend with existing access. Keep Penumbra enabled and check GPose and sync in Diagnostics. Thanks to Chomuqo for Fill and Write! Black ink now starts on Lilac paper. Choose Paper → Midnight for the old background. Paper stays off your stamps."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.4-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. If you saw “Actor unverified” in GPose, try again with Penumbra enabled. Sharpie now checks photo copies with incomplete details and recovers ink after redraws. Existing permissions still apply. Diagnostics shows which checks passed or failed."
   }
 ]

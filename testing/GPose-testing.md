@@ -1,7 +1,20 @@
-# Sharpie Studio 0.2.9.3 · GPose test guide
+# Sharpie Studio 0.2.9.4 · GPose test guide
 
-**Testing build · Dalamud API 15**  
+**Testing build · Dalamud API 15**
+
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
+
+## If you saw “Actor unverified”
+
+Enter ordinary GPose with Penumbra enabled. No permission changes are needed for your own character. This build can match a photo copy with incomplete details to its original player. It also checks the original player again when recovering ink after a redraw.
+
+Open **Diagnostics** after the scene settles. For two participating players who are linked and both in the photo, look for **verified=2** and **identity conflict=0**. The **paint allowed** count covers other players. A zero there does not prevent painting yourself.
+
+- **GPose matches** shows how many copies have complete details. When a home world is missing, a unique matching name can corroborate a direct parent link. When a name is missing, Sharpie requires a matching player ID alongside the direct link.
+- **Photo details** distinguishes missing information from conflicting names or worlds. A missing field can be normal. A conflicting field blocks the match.
+- **GPose skipped** counts players without a photo copy and cases where the evidence was insufficient, an actor overlapped or the object slot changed. Duplicates appear under **ambiguous**.
+
+If it still fails, copy the lines from **Photo actors** through **GPose skipped** and **Last GPose issue**. These lines contain counts and short descriptions. Leave character names and screenshots out of the report.
 
 ## Black ink on Lilac paper
 
@@ -18,7 +31,7 @@ Both tools use your current color and opacity. **Undo** removes one fill or line
 
 1. In normal play, stamp a small arrow on a cheek and a dot on a shoulder. Note the positions, count and time left. A mirrored layout can still mirror a stamp.
 2. Enter ordinary GPose without extra posing tools. If necessary, type `/sharpie` to open the window. Look for **GPose active**. Before drawing, check both existing marks. Change expression, turn the head, move the camera, hide the window and check a screenshot.
-3. Choose yourself under **Painting target** and use **Stamp** on visible, supported skin. Try camera roll, zoom and a raised arm. Check where the stamp lands. Undo once and check that only the last mark disappears. The preview’s highlighted dots do not exist in the plugin.
+3. Choose yourself under **Painting target** and use **Stamp** on visible, supported skin. Try camera roll, zoom and a raised arm. Check where the stamp lands. Undo once and check that only the last mark disappears.
 4. Repeat with a consenting pair. Check Always Allow, Ask First, a declined stamp, and revoked access during placement. Check both screens. Imported artwork stays on your own character.
 5. Exit GPose. Wait a few seconds and refresh **Diagnostics**. Allow up to ten seconds for the exit check if artwork is still loading. Compare **Before**, **During** and **After**. Each approved mark should appear once, with the original expiry time.
 
@@ -34,7 +47,7 @@ Open **Diagnostics** and copy the GPose and GPose sync sections. Include the too
 
 | Code | What to check |
 | --- | --- |
-| GPOSE-001 | Actor could not be matched. Check Penumbra, the original player and the photo actor. |
+| GPOSE-001 | Check the current match counts, Photo details and GPose skipped. Keep Penumbra enabled. |
 | GPOSE-002 | Multiple possible matches. Remove the extra copy and try again. |
 | GPOSE-003 | Camera projection unavailable or inconsistent. Try the default camera. |
 | GPOSE-004 | No usable skin surface. Try visible skin after the redraw. |
