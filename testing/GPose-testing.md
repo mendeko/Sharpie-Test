@@ -1,8 +1,17 @@
-# Sharpie Studio 0.2.9.4 · GPose test guide
+# Sharpie Studio 0.2.9.5 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
+
+## GPose stamps stay in the photo
+
+Only you see stamps you place in GPose. You can paint a verified photo copy of yourself or a friend who allows it. Your friend can stay in normal play or open a separate GPose session. Each photographer has their own temporary stamps.
+
+- **Before you start**, check that everyone taking photos has updated to Testing 0.2.9.5. Older builds can still send stamps from GPose. Marks sent before this update follow the usual removal and expiry rules.
+- **During GPose**, regular marks still follow normal sharing, visibility and expiry. New photo stamps stay off the relay and out of stamp PNG and skin PMP exports. Imported artwork stays on your own character.
+- **Ask First** still sends a permission request. One approval covers one placement. The existing permission can take up to two minutes to close. Watch the **Ask again** countdown. An approval can expire or be revoked while you take photos.
+- **When you exit**, Sharpie removes the temporary stamps. Your screenshots and drawing canvas are separate. Losing a connection, changing actors or losing access can clear photo stamps earlier.
 
 ## If you saw “Actor unverified”
 
@@ -27,13 +36,15 @@ Thanks to [Chomuqo](https://github.com/Chomuqo) for [Fill, Write and black ink](
 
 Both tools use your current color and opacity. **Undo** removes one fill or line at a time. To change a line, undo it, edit the text and click again.
 
-## First GPose test
+## Two-screen test
 
-1. In normal play, stamp a small arrow on a cheek and a dot on a shoulder. Note the positions, count and time left. A mirrored layout can still mirror a stamp.
-2. Enter ordinary GPose without extra posing tools. If necessary, type `/sharpie` to open the window. Look for **GPose active**. Before drawing, check both existing marks. Change expression, turn the head, move the camera, hide the window and check a screenshot.
-3. Choose yourself under **Painting target** and use **Stamp** on visible, supported skin. Try camera roll, zoom and a raised arm. Check where the stamp lands. Undo once and check that only the last mark disappears.
-4. Repeat with a consenting pair. Check Always Allow, Ask First, a declined stamp, and revoked access during placement. Check both screens. Imported artwork stays on your own character.
-5. Exit GPose. Wait a few seconds and refresh **Diagnostics**. Allow up to ten seconds for the exit check if artwork is still loading. Compare **Before**, **During** and **After**. Each approved mark should appear once, with the original expiry time.
+1. Place an ordinary mark before entering GPose. Note its position and timer. Ask a friend to stay in normal play. Enter GPose, open `/sharpie` and check the existing mark before drawing. A shared skin can prevent a mark from displaying.
+2. With permission, place a small star on the friend's photo copy. You should see the star. Your friend may see an access prompt. They should never see the star on their screen or in Marks. Repeat with each of you in your own GPose session.
+3. Try a line across the jaw and neck. Check **Marks** for **GPose only**. **Undo last stamp** should remove both pieces together and stop before the original marks. **Clear pose** clears only temporary stamps on yourself. Removing a specific regular mark or withdrawing shared stamps still affects normal play.
+4. Try a camera change and a redraw. Check **Diagnostics** for **Photo stamps** and **Outgoing**. A successful photo placement should increase **created** while **queued** stays at zero. Check that the new mark is absent from both export lists.
+5. Exit, wait for the world character to reload and refresh Diagnostics. Check **remaining=0** and compare the original marks and expiry times. Re-enter and check again. Outside GPose, place a regular stamp with permission and verify ordinary sync still works.
+
+**If self-stamping stops with GPOSE-005**, Sharpie detected a shared texture and cannot isolate the photo copy. Changing permissions will not fix a shared texture. Report whether the problem affects your face, body or both.
 
 ## Additional checks
 
@@ -43,7 +54,7 @@ Try Brio, Ktisis and Anamnesis separately after the basic test. Change the camer
 
 Open **Diagnostics** and copy the GPose and GPose sync sections. Include the tool used, what you did and what you saw. A short report can be just the code, test step and whether it affected yourself or a friend. Leave out names, file paths, account details and private artwork.
 
-**Active** counts marks with all their texture pieces attached locally. **Queued** records submission to the existing local sync queue. An accepted reply confirms approval. Only the other player can confirm what appeared on their screen. Camera and bone readings are sampled while aiming. The latest session summary stays in memory until the next session or logout.
+**Active** counts marks with all their texture pieces attached locally. **Created** counts new photo stamps for this session. **Remaining** counts those still stored. **Queued** should stay at zero for photo stamps. Replies and incoming activity can still reflect regular artwork. Camera and bone readings are sampled while aiming. The latest session summary stays in memory until the next session or logout.
 
 | Code | What to check |
 | --- | --- |
