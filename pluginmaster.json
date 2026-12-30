@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.16",
+    "TestingAssemblyVersion": "0.2.9.17",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.16-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. In GPose, select yourself in Draw → Create stampable actor. Keep Penumbra enabled. If you use Glamourer, the actor now requests your current outfit. Check the outfit and watch for flicker on both existing and fresh stamps. Include Stampable actor and Actor ink from Diagnostics."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.17-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. Sharpie’s GPose actor now requests equipment and customization together from Glamourer. Keep Penumbra enabled. In Draw, select yourself and create a new actor. Check hair, face, outfit, hidden weapons and other toggles. Try existing and new marks. Diagnostics includes the hair settings comparison."
   }
 ]

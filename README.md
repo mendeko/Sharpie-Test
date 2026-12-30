@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.16](testing/README.md) | Try [Create stampable actor](testing/GPose-testing.md) in Sharpie’s Draw tab during GPose. Penumbra is required. Glamourer can copy your outfit. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Testing** | [0.2.9.17](testing/README.md) | Try [Create stampable actor](testing/GPose-testing.md) in Sharpie’s Draw tab during GPose. Penumbra is required. Glamourer can copy your outfit, hairstyle and visibility settings. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
 
 Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
 

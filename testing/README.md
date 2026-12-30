@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.16</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.17</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,22 +12,22 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.16**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.17**. Official stays on **0.2.9.0**.
 
 ## Testing GPose self-stamps
 
 **In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
-**New in 0.2.9.16** · If you use Glamourer, Sharpie asks it to copy your current outfit to the new actor once. Set up the outfit before creating the actor. To refresh it, remove the actor and create another. Glamourer is optional. If unavailable or locked, the actor uses the equipment copied from the game.
+**New in 0.2.9.17** · Sharpie asks Glamourer to copy your current equipment and customization together. This includes hairstyle and color, facial settings, gear, dyes and visibility settings for weapons, hats, visors, ears and crests. A weapon hidden in Glamourer should stay hidden on the new actor.
 
-Sharpie now checks whether existing ink can stay attached during equipment changes. This addresses a brief gap seen in an offline redraw test. Please check for flickering in game.
+Set your look before creating the actor. Sharpie takes one snapshot. To pick up later changes, remove the actor and create another. Glamourer is optional. If it is unavailable or locked, Sharpie uses the appearance copied from the game. Scaling and effects from other plugins may differ.
 
 This is an experimental native actor. The built-in GPose character stays in place. The new actor may differ in pose, scaling or appearance. Save your drawing before updating. If the client becomes unstable or a mark lands on the wrong character, stop testing and return to Official.
 
-1. If you use Glamourer, wear an outfit that looks different from your equipped gear. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
-2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Compare the outfit, dyes and visible accessories. Check the two dots on the **new actor** before stamping. Note which dots appeared.
+1. If you use Glamourer, choose a distinctive hairstyle and color, then turn off **Weapon Visible**. Note the hat, visor, ears and crest settings. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
+2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Compare the hair, face, outfit, dyes and visibility settings. Check that the weapon stays hidden. Check the two dots on the **new actor** before stamping. Note which dots appeared.
 3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Watch each stamp for 15 seconds with a still camera, then zoom in and out. Only the new actor should have stars.
-4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Mention any flicker, missing marks or outfit differences.
+4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Mention any appearance differences, flicker or missing marks.
 
 **Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It cleans these up when you remove the actor or leave GPose. Original files stay unchanged.
 
@@ -225,7 +225,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.16** · [Plugin ZIP](SharpieStudio-0.2.9.16-dist.zip) · [Matching source](SharpieStudio-0.2.9.16-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.17** · [Plugin ZIP](SharpieStudio-0.2.9.17-dist.zip) · [Matching source](SharpieStudio-0.2.9.17-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
