@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.14</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.15</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,20 +12,22 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.14**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.15**. Official stays on **0.2.9.0**.
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.14 changes how Sharpie draws on your GPose copy.** This experimental build gives the game a second chance to find your painted skin when it draws the model. It covers both marks you already had and stamps you add in GPose. Visibility and stability need an in-game check.
+**In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
-**Save your drawing before updating.** If you see instability or paint on the wrong character, stop testing and switch back to Official.
+This is an experimental native actor. The built-in GPose character stays in place. The new actor may differ in pose, scaling or appearance. Save your drawing before updating. If the client becomes unstable or a mark lands on the wrong character, stop testing and return to Official.
 
-1. In normal play, stamp a **dot** on an exposed shoulder and another on your cheek. Confirm you can see both. Wait two seconds.
-2. Enter GPose with Penumbra enabled. **Before drawing**, check which dots came with you. Wait two seconds so Diagnostics can record them.
-3. Use a different shape, such as a **star**, next to each dot. Move the camera and check the picture with the UI hidden. A solo test is fine.
-4. Exit GPose. The dots should remain until their usual expiry. The stars should disappear. Wait a few seconds, then use **Diagnostics → Copy full report** before placing another stamp. Say which dots and stars you saw on the face and body.
+1. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
+2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Check the two dots on the **new actor** before stamping. Note which dots appeared.
+3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Only the new actor should have stars.
+4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Include which dots and stars were visible.
 
-One report covers the whole test. No extra button or setting is needed. See the [GPose test guide](GPose-testing.md).
+**Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It cleans these up when you remove the actor or leave GPose. Original files stay unchanged.
+
+See the [GPose test guide](GPose-testing.md).
 
 ## GPose stamps stay in the photo
 
@@ -205,7 +207,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## What to report
 
-For missing GPose stamps, include the [GPose Render Inspector](GPose-testing.md) and a short note about what you saw.
+For missing GPose stamps, include the **Stampable actor** line, the [GPose Render Inspector](GPose-testing.md) and a short note about what you saw.
 
 1. On a face that previously stopped at **MODEL-UV**, check whether the scan reaches **Ready**. Try a small arrow on one cheek after enabling the new PMP. Blink, smile and zoom out. Check both cheeks for duplicated ink or changes in shading.
 2. Try a previously working face or sculpt and a body stamp. If anything looks different, include **Last face scan** or **Last body scan** and your version.
@@ -219,7 +221,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.14** · [Plugin ZIP](SharpieStudio-0.2.9.14-dist.zip) · [Matching source](SharpieStudio-0.2.9.14-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.15** · [Plugin ZIP](SharpieStudio-0.2.9.15-dist.zip) · [Matching source](SharpieStudio-0.2.9.15-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

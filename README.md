@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.14](testing/README.md) | Try the [experimental GPose self-stamp update](testing/GPose-testing.md) with existing marks and new stamps. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Testing** | [0.2.9.15](testing/README.md) | Try [Create stampable actor](testing/GPose-testing.md) in Sharpie’s Draw tab during GPose. Requires Penumbra. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
 
 Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
 

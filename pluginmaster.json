@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.14",
+    "TestingAssemblyVersion": "0.2.9.15",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.14-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. Experimental GPose self-stamp rendering now covers a second model lookup. Check existing cheek and shoulder marks before drawing in GPose. Add new shapes and check that only those disappear on exit. Copy the full Diagnostics report. Return to Official if unstable."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.15-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. Experimental GPose self-stamps require Penumbra. Select yourself in Sharpie → Draw → Create stampable actor. Check existing marks on the new actor beside you, then place a fresh stamp. Leave GPose and check cleanup. Copy the full Diagnostics report. Return to Official if unstable."
   }
 ]

@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.14 · GPose test guide
+# Sharpie Studio 0.2.9.15 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,16 +6,18 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.14 changes how Sharpie draws on your GPose copy.** This experimental build gives the game a second chance to find your painted skin when it draws the model. It covers both marks you already had and stamps you add in GPose. Visibility and stability need an in-game check.
+**In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
-**Save your drawing before updating.** If you see instability or paint on the wrong character, stop testing and switch back to Official.
+This is an experimental native actor. The built-in GPose character stays in place. The new actor may differ in pose, scaling or appearance. Save your drawing before updating. If the client becomes unstable or a mark lands on the wrong character, stop testing and return to Official.
 
-1. In normal play, stamp a **dot** on an exposed shoulder and another on your cheek. Confirm you can see both. Wait two seconds.
-2. Enter GPose with Penumbra enabled. **Before drawing**, check which dots came with you. Wait two seconds so Diagnostics can record them.
-3. Use a different shape, such as a **star**, next to each dot. Move the camera and check the picture with the UI hidden. A solo test is fine.
-4. Exit GPose. The dots should remain until their usual expiry. The stars should disappear. Wait a few seconds, then use **Diagnostics → Copy full report** before placing another stamp. Say which dots and stars you saw on the face and body.
+1. In normal play, put a dot on an exposed shoulder and another on your cheek. Check both.
+2. Enter GPose, open `/sharpie` and use **Create stampable actor**. Wait for the message next to the button. Check the two dots on the **new actor** before stamping. Note which dots appeared.
+3. Stamp a star beside each dot on an available surface. Hide the UI, move the camera and check both characters. Only the new actor should have stars.
+4. Leave GPose. The extra actor and its stars should disappear. Your regular dots should keep their original timers. Wait a few seconds, then use **Diagnostics → Copy full report**. Include which dots and stars were visible.
 
-One report covers the whole test. No extra button or setting is needed.
+**Remove stampable actor** returns you to the built-in GPose character. Switching clears GPose-only stamps on yourself. You can also cancel during setup. Sharpie uses a temporary Penumbra collection and temporary local copies of the skin materials and color textures. It cleans these up when you remove the actor or leave GPose. Original files stay unchanged.
+
+**Stampable actor** in Diagnostics shows setup progress and which skin textures were separate. A surface can still be blocked if it is shared during placement. The counters for private rendering below describe the built-in copy. A Sharpie-created actor uses the regular texture swap. A zero count for private draws is expected on that actor.
 
 ### Reading the trace
 
@@ -105,7 +107,7 @@ Both tools use your current color and opacity. **Undo** removes one fill or line
 
 ## Additional checks
 
-Try Brio, Ktisis and Anamnesis separately after the basic test. Change the camera, redraw a character, add a duplicate, then remove it. Try losing the connection and reconnecting. If identity or texture ownership is unclear, Sharpie should pause painting on that actor. Stop testing if a mark appears on the wrong character.
+If you use pose tools, try them separately after the basic test. Change the camera, redraw a character, add a duplicate, then remove it. Try losing the connection and reconnecting. If identity or texture ownership is unclear, Sharpie should pause painting on that actor. Stop testing if a mark appears on the wrong character.
 
 ## Reporting a problem
 
