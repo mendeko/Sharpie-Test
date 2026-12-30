@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.11](testing/README.md) | Test whether your face and body stamps appear in GPose. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Testing** | [0.2.9.12](testing/README.md) | Investigate missing stamps with the [GPose Render Inspector](testing/GPose-testing.md) in Diagnostics. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
 
 Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
 

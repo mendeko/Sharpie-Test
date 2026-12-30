@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.11</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.12</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,17 +12,18 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.11**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.12**. Official stays on **0.2.9.0**.
 
 ## Testing GPose self-stamps
 
-**Experimental rendering change.** Version 0.2.9.11 checks four ways the game can look up the painted skin on your GPose copy. It uses a rendering hook. Visibility, stability and compatibility with other rendering plugins still need in-game testing. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.12 adds the GPose Render Inspector to Diagnostics.** It helps investigate missing ink. Stamping still works the same way as in 0.2.9.11, including the experimental rendering hook. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Place a small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
-2. Add a new stamp on an exposed shoulder and a different one high on your cheek. Turn the camera and check a saved screenshot.
-3. Leave GPose. Only the regular mark should remain. Wait a few seconds, then use **Diagnostics → Copy full report** and describe which marks you saw.
+1. Make one small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
+2. Stamp your exposed shoulder and then your cheek. Use different shapes so you can tell them apart. If a friend allows it, try a stamp on their photo copy too. A solo test works fine.
+3. Stay in GPose for a few seconds. Turn the camera and check the marks in the game and in a saved screenshot.
+4. Exit GPose. Only the normal mark should remain. Wait a few seconds and use **Diagnostics → Copy full report** before entering GPose again. Say which marks you could see at each step and whether any posing tools were active.
 
-**GPose private draw** separates existing marks (**replay**) from new clicks (**stamp**). **lookups=4/4** means the four references agreed at the time of the call. Only the in-game view can confirm that the ink appeared. **GPOSE-005** can still stop a placement when Sharpie cannot isolate the photo model. See the [GPose test guide](GPose-testing.md).
+The inspector runs automatically. It records anonymous labels and counts locally. Only you can confirm what appeared in the picture. See the [GPose test guide](GPose-testing.md).
 
 ## GPose stamps stay in the photo
 
@@ -202,6 +203,8 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## What to report
 
+For missing GPose stamps, include the [GPose Render Inspector](GPose-testing.md) and a short note about what you saw.
+
 1. On a face that previously stopped at **MODEL-UV**, check whether the scan reaches **Ready**. Try a small arrow on one cheek after enabling the new PMP. Blink, smile and zoom out. Check both cheeks for duplicated ink or changes in shading.
 2. Try a previously working face or sculpt and a body stamp. If anything looks different, include **Last face scan** or **Last body scan** and your version.
 3. If a target disappears, compare **Pairing** while the list is empty and after it recovers. Mention whether one or both people saw the problem.
@@ -214,7 +217,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.11** · [Plugin ZIP](SharpieStudio-0.2.9.11-dist.zip) · [Matching source](SharpieStudio-0.2.9.11-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.12** · [Plugin ZIP](SharpieStudio-0.2.9.12-dist.zip) · [Matching source](SharpieStudio-0.2.9.12-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

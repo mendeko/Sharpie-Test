@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.11 · GPose test guide
+# Sharpie Studio 0.2.9.12 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,15 +6,30 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Testing GPose self-stamps
 
-**Experimental rendering change.** Version 0.2.9.11 checks four ways the game can look up the painted skin on your GPose copy. It uses a rendering hook. Visibility, stability and compatibility with other rendering plugins still need in-game testing. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.12 adds the GPose Render Inspector to Diagnostics.** It helps investigate missing ink. Stamping still works the same way as in 0.2.9.11, including the experimental rendering hook. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Place a small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
-2. Add a new stamp on an exposed shoulder and a different one high on your cheek. Turn the camera and check a saved screenshot.
-3. Leave GPose. Only the regular mark should remain. Wait a few seconds, then use **Diagnostics → Copy full report** and describe which marks you saw.
+1. Make one small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
+2. Stamp your exposed shoulder and then your cheek. Use different shapes so you can tell them apart. If a friend allows it, try a stamp on their photo copy too. A solo test works fine.
+3. Stay in GPose for a few seconds. Turn the camera and check the marks in the game and in a saved screenshot.
+4. Exit GPose. Only the normal mark should remain. Wait a few seconds and use **Diagnostics → Copy full report** before entering GPose again. Say which marks you could see at each step and whether any posing tools were active.
 
-**GPose private draw** separates existing marks (**replay**) from new clicks (**stamp**). **lookups=4/4** means the four references agreed at the time of the call. Only the in-game view can confirm that the ink appeared. **GPOSE-005** can still stop a placement when Sharpie cannot isolate the photo model.
+The inspector runs automatically. It records anonymous labels and counts locally. Only you can confirm what appeared in the picture.
 
-### What changed in this build
+### Reading the GPose Render Inspector
+
+| Report line | What it tells you |
+| --- | --- |
+| **Loaded scene** | Counts player and client objects. A loaded character may be hidden or off camera. Model details cover the original character, the verified photo copy and up to one permitted peer. |
+| **Model and texture labels** | Matching labels within one sample point to the same resource. For example, two different models can share one GPU image. The report counts all loaded model slots and examines material sections on paintable slots. |
+| **Direct, base, normal, mask** | Direct checks the diffuse name against the live entries. The other columns use the shader package to look up the entry for each map. An absent direct match can be normal. **Base check** compares the shader lookup with Sharpie’s selected entry. A difference is a clue to investigate. An unknown or ambiguous mapping is inconclusive. |
+| **Painted uploads** | Shows the latest Sharpie image for each surface. **Replay** rebuilds stored artwork, including after a redraw. **Stamp** is a new placement. **Private draw** supplies an isolated image on a render call. **Direct handle** uses the regular texture swap. |
+| **GPU check** | Compares up to 16 changed pixels in the baked image with a readback of Sharpie’s own GPU copy. Compare the upload numbers. The first usable check can be older than the latest click. Oversized images, missing samples, unsupported formats, a busy queue or an early exit can leave a check incomplete. |
+
+**GPose private draw** shows the model section and live entry prepared for each render call. For example, **Body#0/e1** means body section 0 and texture entry 1. **lookups=4/4** means four references agreed in Sharpie’s temporary draw data. Even a successful GPU check cannot confirm which image the game sampled for the final picture. **GPOSE-005** can still stop a placement when Sharpie cannot isolate the photo model.
+
+The inspector samples during GPose and keeps the latest report until the next session or logout. It does not record names, file paths, native addresses, pixel values or screenshots in the report.
+
+### How to read the experimental rendering checks
 
 When the verified photo copy and your regular character share a skin, Sharpie temporarily supplies the painted image through the material, the model’s material list, the material resource and its texture list. These copies belong to Sharpie. It leaves the original model tables and shared texture handle in place. Independent skins continue through the usual stamping path.
 
@@ -81,7 +96,7 @@ Try Brio, Ktisis and Anamnesis separately after the basic test. Change the camer
 
 ## Reporting a problem
 
-Open **Diagnostics** and copy the GPose and GPose sync sections. Include the tool used, what you did and what you saw. A short report can be just the code, test step and whether it affected yourself or a friend. Leave out names, file paths, account details and private artwork.
+Use **Diagnostics → Copy full report** to include the inspector and the GPose sync section. Include the tool used, what you did and what you saw. A short report can be just the code, test step and whether it affected yourself or a friend. Leave out names, file paths, account details and private artwork.
 
 **Active** counts marks with all their texture pieces attached locally. **Created** counts new photo stamps for this session. **Remaining** counts those still stored. **Queued** should stay at zero for photo stamps. Replies and incoming activity can still reflect regular artwork. Camera and bone readings are sampled while aiming. The latest session summary stays in memory until the next session or logout.
 
