@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.10 · GPose test guide
+# Sharpie Studio 0.2.9.11 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,20 +6,22 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Testing GPose self-stamps
 
-**Experimental rendering change.** When your regular character and photo copy share a skin texture, Sharpie can now prepare a temporary material for the verified photo model. This uses a game rendering hook during GPose. Visibility, stability and compatibility with other rendering plugins still need in-game testing. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Experimental rendering change.** Version 0.2.9.11 checks four ways the game can look up the painted skin on your GPose copy. It uses a rendering hook. Visibility, stability and compatibility with other rendering plugins still need in-game testing. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Place a small mark in normal play. Enter GPose with Penumbra enabled and check whether that mark is still visible.
-2. Try a small new mark on your shoulder and a separate one high on your cheek. Turn the camera and check a saved screenshot. If possible, try the same with a consenting friend.
-3. Leave GPose. Your regular mark should return and the new photo stamps should disappear. After a few seconds use **Diagnostics → Copy full report** and include a note about what you saw.
+1. Place a small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
+2. Add a new stamp on an exposed shoulder and a different one high on your cheek. Turn the camera and check a saved screenshot.
+3. Leave GPose. Only the regular mark should remain. Wait a few seconds, then use **Diagnostics → Copy full report** and describe which marks you saw.
 
-**GPose private draw** reports how many times Sharpie passed a temporary material to the renderer. A positive **submitted** count still needs visual confirmation. **GPOSE-005** can still stop a stamp if the photo model or skin section cannot be isolated.
+**GPose private draw** separates existing marks (**replay**) from new clicks (**stamp**). **lookups=4/4** means the four references agreed at the time of the call. Only the in-game view can confirm that the ink appeared. **GPOSE-005** can still stop a placement when Sharpie cannot isolate the photo model.
 
 ### What changed in this build
 
-The new path runs only for the verified self copy when the original also references the selected skin. It uses the normal stamp projection and baked color texture. Sharpie supplies its temporary material only to matching render calls. It leaves the shared game handle and the character’s model tables in place. A third owner, missing callback, ambiguous section, changed skin or unavailable hook can stop this route. Existing independent textures continue through the normal renderer.
+When the verified photo copy and your regular character share a skin, Sharpie temporarily supplies the painted image through the material, the model’s material list, the material resource and its texture list. These copies belong to Sharpie. It leaves the original model tables and shared texture handle in place. Independent skins continue through the usual stamping path.
 
-- **Binding=private draw** means Sharpie prepared a photo-specific route. **Sections** counts matching model sections. **Submitted** counts matching calls handed the private material. **Mismatches** counts calls that no longer matched the captured material. These counters describe the latest prepared copy for each surface.
-- If a mark is missing, record whether **submitted** stayed at zero or increased. Note whether it was the original mark or a new click, whether the face or body was affected and whether moving the camera changed anything.
+- **Binding=private draw** means the photo copy qualified for this check. If another character also uses the texture, the link is ambiguous or the renderer is unavailable, Sharpie can stop the stamp.
+- **Sections** counts the model sections that share this skin. **Submitted** counts calls made with four matching references. **Returned** counts those that returned normally. These counts can differ while a draw is in progress.
+- **Mismatches** counts draws that no longer match the captured material. **Bypassed** counts calls that passed the first check but could not use a separate model view. **Busy** counts cases where every temporary view was in use.
+- **Replay** includes rebuilding existing marks after a redraw or undo. **Stamp** records a new placement. Each line describes the latest prepared image of that kind for that surface. If a mark is missing, include whether it was visible before entering GPose, while posing and after exit.
 - For a second test, undo a photo stamp, redraw or change equipment, then exit and enter again. Confirm no duplicate, displaced or leftover stamps. Stop testing if you see instability.
 
 ### Reading the GPose section
