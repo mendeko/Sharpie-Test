@@ -1,14 +1,21 @@
-# Sharpie Studio 0.2.9.6 · GPose test guide
+# Sharpie Studio 0.2.9.7 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
-## Test self-stamping in GPose
+## GPose rendering rollback
 
-If you saw **GPOSE-005** on yourself, try your cheek and shoulder again. When your normal character and your verified photo copy are the only two models using a texture, Sharpie can display ink on a private layer that follows the photo pose. The game texture stays untouched. Another actor using the same texture still blocks that surface.
+Testing 0.2.9.7 removes the blurry screen overlay from 0.2.9.6. Stamps use the same skin rendering as 0.2.9.5. **GPOSE-005** can still block a stamp if Sharpie finds a shared texture handle.
 
-**Keep Dalamud visible.** The private layer draws over the game. You can close the Sharpie window after placing a stamp. Hiding Dalamud or taking a screenshot that excludes its overlays can hide the ink. Compare your screen with a saved test shot before arranging a longer session. Lighting, filters, hair, clothes, scenery and other people may look different over the ink. The layer checks depth against your posed skin only.
+Check an existing mark first. Try one small stamp on your shoulder. If a friend allows it, try their shoulder in the same session. Open **Diagnostics** and look for **GPose binding**. Sharpie keeps the last comparison for yourself and the last one for another player. You can share just those lines.
+
+### How to read the comparison
+
+- **guard** shows whether Sharpie detected a shared handle when preparing the click. The result can change before the stamp finishes.
+- **original** and **photo** describe where Sharpie found the clicked handle on the original character and the GPose copy. **diffuse** means a live base color sampler points to it. **model reference** means only a material list confirmed it. **fallback** means only the fallback skin confirmed it. **unseen** means Sharpie did not find it on that character. **unknown** and **multiple** leave the comparison inconclusive.
+- With a single confirmed diffuse binding on each character, **material**, **resource** and **sampler** compare the live material, its underlying material resource and the sampler entry. Separate entries can still point to the same texture handle. These checks only report observations.
+- To compare a face as well, save the shoulder results before the next click. A redraw can change the bindings.
 
 ## GPose stamps stay in the photo
 
@@ -50,12 +57,7 @@ Both tools use your current color and opacity. **Undo** removes one fill or line
 4. Try a camera change and a redraw. Check **Diagnostics** for **Photo stamps** and **Outgoing**. A successful photo placement should increase **created** while **queued** stays at zero. Check that the new mark is absent from both export lists.
 5. Exit, wait for the world character to reload and refresh Diagnostics. Check **remaining=0** and compare the original marks and expiry times. Re-enter and check again. Outside GPose, place a regular stamp with permission and verify ordinary sync still works.
 
-## Check the private layer
-
-1. Enter GPose, open `/sharpie` and look for your existing marks before making a new one. Check that normal marks keep their timers. Then use **Painting target → yourself**. Try an off-center dot on your cheek and a different color on your shoulder. Aim away from hair and clothes for this first test.
-2. Rotate the camera, zoom and lift your arm in front of the dot. Check a saved picture while your Sharpie window is closed. Try undo, exit GPose and enter again. The regular marks should remain, subject to their usual timers. The new dots should be gone.
-3. Look under **Diagnostics → GPose**. **Shared with** records whether Sharpie saw your own original character, another user of a texture, or both during this session. **Private layer** shows its most recent state, frame count, visible pixel count and time spent drawing. **photo-ready** means the UV stamp is prepared. **textureApplied=no** is expected on this route. Look for **drawn** with pixels above zero while the mark is in view. A frame submitted to Dalamud cannot confirm what a screenshot includes.
-4. If you still see **GPOSE-005**, copy **Shared with**, **Private layer**, **Placements**, **Photo stamps** and **Last GPose issue**. Say whether it happened on your cheek, shoulder or both. Keep personal details out of the report.
+**If self-stamping stops with GPOSE-005**, Sharpie detected a shared texture and cannot isolate the photo copy. Changing permissions will not fix a shared texture. Report whether the problem affects your face, body or both.
 
 ## Additional checks
 
@@ -65,7 +67,7 @@ Try Brio, Ktisis and Anamnesis separately after the basic test. Change the camer
 
 Open **Diagnostics** and copy the GPose and GPose sync sections. Include the tool used, what you did and what you saw. A short report can be just the code, test step and whether it affected yourself or a friend. Leave out names, file paths, account details and private artwork.
 
-**Active** counts locally attached marks and marks submitted to the private layer. **Created** counts new photo stamps for this session. **Remaining** counts those still stored. **Queued** should stay at zero for photo stamps. Replies and incoming activity can still reflect regular artwork. Camera and bone readings are sampled while aiming. The latest session summary stays in memory until the next session or logout.
+**Active** counts marks with all their texture pieces attached locally. **Created** counts new photo stamps for this session. **Remaining** counts those still stored. **Queued** should stay at zero for photo stamps. Replies and incoming activity can still reflect regular artwork. Camera and bone readings are sampled while aiming. The latest session summary stays in memory until the next session or logout.
 
 | Code | What to check |
 | --- | --- |
@@ -73,7 +75,7 @@ Open **Diagnostics** and copy the GPose and GPose sync sections. Include the too
 | GPOSE-002 | Multiple possible matches. Remove the extra copy and try again. |
 | GPOSE-003 | Camera projection unavailable or inconsistent. Try the default camera. |
 | GPOSE-004 | No usable skin surface. Try visible skin after the redraw. |
-| GPOSE-005 | Another actor shares the texture or ownership changed. Check Shared with and Private layer. |
+| GPOSE-005 | Another character shares a texture. Sharpie skipped that texture. |
 | GPOSE-006 | Placement stopped. Include the Last stamp result. |
 | GPOSE-007 | A stored mark has no active texture. Check equipment and layout. |
 | GPOSE-008 | Artwork has not recovered after a redraw. |

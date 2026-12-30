@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.6",
+    "TestingAssemblyVersion": "0.2.9.7",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.6-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. Try your cheek and shoulder in GPose. A private layer can now show your stamps when only your original and photo copy share a texture. Keep Dalamud visible and check a saved screenshot. GPOSE-005 still protects textures used by other actors. Check Shared with and Private layer in Diagnostics."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.7-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. Removed the blurry GPose overlay and restored 0.2.9.5 skin rendering. Shared textures can still stop a stamp with GPOSE-005. Check the GPose binding lines in Diagnostics after trying your own shoulder and a consenting friend’s shoulder."
   }
 ]

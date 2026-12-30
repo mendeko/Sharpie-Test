@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.6</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.7</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,13 +12,13 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.6**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.7**. Official stays on **0.2.9.0**.
 
-## Test self-stamping in GPose
+## GPose rendering rollback
 
-If you saw **GPOSE-005** on yourself, try your cheek and shoulder again. When your normal character and your verified photo copy are the only two models using a texture, Sharpie can display ink on a private layer that follows the photo pose. The game texture stays untouched. Another actor using the same texture still blocks that surface.
+Testing 0.2.9.7 removes the blurry screen overlay from 0.2.9.6. Stamps use the same skin rendering as 0.2.9.5. **GPOSE-005** can still block a stamp if Sharpie finds a shared texture handle.
 
-**Keep Dalamud visible.** The private layer draws over the game. You can close the Sharpie window after placing a stamp. Hiding Dalamud or taking a screenshot that excludes its overlays can hide the ink. Compare your screen with a saved test shot before arranging a longer session. Lighting, filters, hair, clothes, scenery and other people may look different over the ink. The layer checks depth against your posed skin only.
+Check an existing mark first. Try one small stamp on your shoulder. If a friend allows it, try their shoulder in the same session. Open **Diagnostics** and look for **GPose binding**. Sharpie keeps the last comparison for yourself and the last one for another player. You can share just those lines.
 
 ## GPose stamps stay in the photo
 
@@ -210,7 +210,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.6** · [Plugin ZIP](SharpieStudio-0.2.9.6-dist.zip) · [Matching source](SharpieStudio-0.2.9.6-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.7** · [Plugin ZIP](SharpieStudio-0.2.9.7-dist.zip) · [Matching source](SharpieStudio-0.2.9.7-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
