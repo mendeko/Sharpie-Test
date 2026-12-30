@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.2</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.3</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,18 +12,28 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.2**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.3**. Official stays on **0.2.9.0**.
 
-## What’s new in Testing
+## Black ink on Lilac paper
 
-**Draw** starts with black ink. The default Midnight paper stays the same. For more contrast, choose Light under Paper.
+**Draw** opens with black ink on soft Lilac paper. Choose **Paper → Midnight** for the original dark canvas. Paper only changes your view. Your stamps, saved drawings and PNGs keep their transparent areas.
 
-- **Fill** replaces a connected area on the active layer. Draw a closed outline on that layer, then click inside. The fill reaches under soft brush edges. Lines on other layers won't stop it.
-- **Write** uses Segoe Print on Windows. Type one line, adjust the size, move over the canvas to preview it and click to place it. Scroll over the canvas to resize. Long lines shrink to fit.
+Thanks to [Chomuqo](https://github.com/Chomuqo) for [Fill, Write and black ink](https://github.com/mendeko/Sharpie-Test/pull/9).
 
-Both tools use your ink color and opacity. Each click creates one edit you can undo. To change a line after placing it, undo and type again.
+- **Fill**. Draw a closed shape on one layer. Select a color, choose **Fill** and click inside. Outlines on other layers let ink through.
+- **Write**. Type one line, hover over the canvas to preview it and scroll to resize. Click to place the lettering as ink. Sharpie uses Segoe Print on Windows and shrinks long lines to fit.
 
-### Face conversion and pairing
+Both tools use your current color and opacity. **Undo** removes one fill or line at a time. To change a line, undo it, edit the text and click again.
+
+## Try Group Pose
+
+Keep Penumbra enabled. Place a small mark on your cheek and another on your shoulder before entering GPose. Check both marks in the photo first. Then open `/sharpie`, look for **GPose active** and try a fresh stamp. Move the camera and check the placement again.
+
+Try a paired friend with their usual painting permissions. Sharpie checks the original player's access and uses the verified photo actor for painting. If the actor is ambiguous or shares a skin texture, placement can pause. Imported artwork stays on your own character.
+
+When you leave GPose, check for missing or duplicate marks. In **Diagnostics**, compare GPose and GPose sync before, during and after the session. See the [test steps and diagnostic codes](GPose-testing.md).
+
+## Face scans and pairing
 
 If you could stamp a face but the conversion stopped at a texture edge, try **Convert & Export → Face & body conversion → Face → Scan my face**. Sharpie now checks how each texture handles its edges. A small crossing can work even if the three maps use different settings. When Sharpie cannot verify a required setting, it stops the conversion and leaves your originals alone.
 
@@ -167,8 +177,6 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## What to report
 
-Try filling a closed shape with a thin brush outline, then a thicker one. Look for gaps along the inside or ink outside the outline. Place a line of handwriting near each canvas edge. Check that the preview matches the placed text and that Undo and Redo work for each click.
-
 1. On a face that previously stopped at **MODEL-UV**, check whether the scan reaches **Ready**. Try a small arrow on one cheek after enabling the new PMP. Blink, smile and zoom out. Check both cheeks for duplicated ink or changes in shading.
 2. Try a previously working face or sculpt and a body stamp. If anything looks different, include **Last face scan** or **Last body scan** and your version.
 3. If a target disappears, compare **Pairing** while the list is empty and after it recovers. Mention whether one or both people saw the problem.
@@ -181,7 +189,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.2** · [Plugin ZIP](SharpieStudio-0.2.9.2-dist.zip) · [Matching source](SharpieStudio-0.2.9.2-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.3** · [Plugin ZIP](SharpieStudio-0.2.9.3-dist.zip) · [Matching source](SharpieStudio-0.2.9.3-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
