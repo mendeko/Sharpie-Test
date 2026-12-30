@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.12</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.13</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,18 +12,18 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.12**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.13**. Official stays on **0.2.9.0**.
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.12 adds the GPose Render Inspector to Diagnostics.** It helps investigate missing ink. Stamping still works the same way as in 0.2.9.11, including the experimental rendering hook. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.13 expands Diagnostics.** Sharpie now compares normal play with GPose and traces the material under your cursor while you aim. The previous experimental rendering hook is unchanged. Missing stamps may still be invisible. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Make one small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
-2. Stamp your exposed shoulder and then your cheek. Use different shapes so you can tell them apart. If a friend allows it, try a stamp on their photo copy too. A solo test works fine.
-3. Stay in GPose for a few seconds. Turn the camera and check the marks in the game and in a saved screenshot.
-4. Exit GPose. Only the normal mark should remain. Wait a few seconds and use **Diagnostics → Copy full report** before entering GPose again. Say which marks you could see at each step and whether any posing tools were active.
+1. In normal play, stamp an exposed shoulder and a cheek. Pause for two seconds. Note which marks appear.
+2. Enter GPose with Penumbra enabled. Check those existing marks **before** you draw.
+3. Aim at the same spots and add fresh stamps with different shapes. If a friend allows it, try their shoulder or cheek too. A solo test is useful. Wait a few seconds and check the camera view and a saved screenshot.
+4. Exit GPose. Only normal marks should remain. Wait a few seconds, then use **Diagnostics → Copy full report** before stamping again. Include what you saw at each step, plus any posing tools you used.
 
-The inspector runs automatically. It records anonymous labels and counts locally. Only you can confirm what appeared in the picture. See the [GPose test guide](GPose-testing.md).
+One report covers the whole test. No extra button or setting is needed. See the [GPose test guide](GPose-testing.md).
 
 ## GPose stamps stay in the photo
 
@@ -217,7 +217,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.12** · [Plugin ZIP](SharpieStudio-0.2.9.12-dist.zip) · [Matching source](SharpieStudio-0.2.9.12-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.13** · [Plugin ZIP](SharpieStudio-0.2.9.13-dist.zip) · [Matching source](SharpieStudio-0.2.9.13-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

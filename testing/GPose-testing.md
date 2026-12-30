@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.12 · GPose test guide
+# Sharpie Studio 0.2.9.13 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,14 +6,24 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.12 adds the GPose Render Inspector to Diagnostics.** It helps investigate missing ink. Stamping still works the same way as in 0.2.9.11, including the experimental rendering hook. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.13 expands Diagnostics.** Sharpie now compares normal play with GPose and traces the material under your cursor while you aim. The previous experimental rendering hook is unchanged. Missing stamps may still be invisible. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Make one small mark in normal play. Enter GPose with Penumbra enabled. Check that mark before adding anything else.
-2. Stamp your exposed shoulder and then your cheek. Use different shapes so you can tell them apart. If a friend allows it, try a stamp on their photo copy too. A solo test works fine.
-3. Stay in GPose for a few seconds. Turn the camera and check the marks in the game and in a saved screenshot.
-4. Exit GPose. Only the normal mark should remain. Wait a few seconds and use **Diagnostics → Copy full report** before entering GPose again. Say which marks you could see at each step and whether any posing tools were active.
+1. In normal play, stamp an exposed shoulder and a cheek. Pause for two seconds. Note which marks appear.
+2. Enter GPose with Penumbra enabled. Check those existing marks **before** you draw.
+3. Aim at the same spots and add fresh stamps with different shapes. If a friend allows it, try their shoulder or cheek too. A solo test is useful. Wait a few seconds and check the camera view and a saved screenshot.
+4. Exit GPose. Only normal marks should remain. Wait a few seconds, then use **Diagnostics → Copy full report** before stamping again. Include what you saw at each step, plus any posing tools you used.
 
-The inspector runs automatically. It records anonymous labels and counts locally. Only you can confirm what appeared in the picture.
+One report covers the whole test. No extra button or setting is needed.
+
+### Reading the trace
+
+- **Normal play** keeps your latest self-stamp for each surface. **GPose Render Inspector** records the photo session. **Stamp comparison** lines up the live entry and declared map for the same surface on you in both modes and on a permitted photo peer. An unsampled peer is fine. If you stamp again after exit, the normal comparison updates.
+- **Aim** records your last hover and click per surface while using Stamp. The slot and section come from the hit triangle. A fallback mesh or a draw that changed after the pick is marked unverified.
+- **Live entries** lists the material’s texture entries, even empty or unnamed ones. The catalog uses the aliases of the loaded scene. Each independent aim or binding row starts its own aliases. Match numbers only within their scope.
+- **Binding** tracks the upload through redraws and attachment checks. **Initial** and **First change** show the entry list. Counts distinguish changes in the model, material, texture table, selected entry and GPU image. Sampling can miss brief changes. A change alone cannot identify what caused it.
+- **Painted attached** means the direct handle pointed at the painted copy at the last resolved check. **Private source intact** means the original shared skin was still in place. For that route, check the private draw counters separately. **Released** is expected when you replace a stamp or leave GPose.
+
+For example, **Body #0** means material section zero on the body model. **\*e0** marks the selected live entry and **d2** links it to declared map two. **s** and **t** show matching runtime IDs in the shader sampler and texture tables. An entry marked **other** has an unrecognized role. A dash indicates no match, a question mark means unavailable, and **multiple** indicates ambiguity. None of these labels authorizes a different texture selection.
 
 ### Reading the GPose Render Inspector
 
@@ -23,11 +33,11 @@ The inspector runs automatically. It records anonymous labels and counts locally
 | **Model and texture labels** | Matching labels within one sample point to the same resource. For example, two different models can share one GPU image. The report counts all loaded model slots and examines material sections on paintable slots. |
 | **Direct, base, normal, mask** | Direct checks the diffuse name against the live entries. The other columns use the shader package to look up the entry for each map. An absent direct match can be normal. **Base check** compares the shader lookup with Sharpie’s selected entry. A difference is a clue to investigate. An unknown or ambiguous mapping is inconclusive. |
 | **Painted uploads** | Shows the latest Sharpie image for each surface. **Replay** rebuilds stored artwork, including after a redraw. **Stamp** is a new placement. **Private draw** supplies an isolated image on a render call. **Direct handle** uses the regular texture swap. |
-| **GPU check** | Compares up to 16 changed pixels in the baked image with a readback of Sharpie’s own GPU copy. Compare the upload numbers. The first usable check can be older than the latest click. Oversized images, missing samples, unsupported formats, a busy queue or an early exit can leave a check incomplete. |
+| **GPU check** | Compares up to 16 changed pixels in the baked image with a readback of Sharpie’s own GPU copy. Each new upload gets a fresh result. The check waits at least 300 ms so rapid clicks can settle. Images over 32 MiB, missing samples, unsupported formats or an early exit can leave it incomplete. A match confirms only the sampled pixels. |
 
 **GPose private draw** shows the model section and live entry prepared for each render call. For example, **Body#0/e1** means body section 0 and texture entry 1. **lookups=4/4** means four references agreed in Sharpie’s temporary draw data. Even a successful GPU check cannot confirm which image the game sampled for the final picture. **GPOSE-005** can still stop a placement when Sharpie cannot isolate the photo model.
 
-The inspector samples during GPose and keeps the latest report until the next session or logout. It does not record names, file paths, native addresses, pixel values or screenshots in the report.
+The photo report stays in memory until the next GPose session or logout. Normal observations are tracked separately during the same login. It does not record names, file paths, native addresses, pixel values or screenshots in the report.
 
 ### How to read the experimental rendering checks
 
