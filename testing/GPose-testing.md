@@ -1,16 +1,26 @@
-# Sharpie Studio 0.2.9.9 · GPose test guide
+# Sharpie Studio 0.2.9.10 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
-## Testing GPose diagnostics
+## Testing GPose self-stamps
 
-This update helps explain why you can sometimes stamp a friend in GPose while your own character gets **GPOSE-005**. Sharpie still stops when it can’t isolate the photo texture. Stamping and access rules stay the same.
+**Experimental rendering change.** When your regular character and photo copy share a skin texture, Sharpie can now prepare a temporary material for the verified photo model. This uses a game rendering hook during GPose. Visibility, stability and compatibility with other rendering plugins still need in-game testing. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
 
-1. Save your drawing before updating. After updating, place a small mark on yourself in normal play.
-2. Enter GPose. Check whether the old mark is visible. Try a new stamp on your shoulder, then on your cheek. If a friend allows it, try the same spots on their photo copy. A solo test works too.
-3. Exit GPose. Wait a few seconds for your character to return. Open **Diagnostics** and use **Copy full report**. If the report says **Checking exit**, choose **Refresh** after a few seconds. One report covers both attempts. Include a short note about which marks you actually saw.
+1. Place a small mark in normal play. Enter GPose with Penumbra enabled and check whether that mark is still visible.
+2. Try a small new mark on your shoulder and a separate one high on your cheek. Turn the camera and check a saved screenshot. If possible, try the same with a consenting friend.
+3. Leave GPose. Your regular mark should return and the new photo stamps should disappear. After a few seconds use **Diagnostics → Copy full report** and include a note about what you saw.
+
+**GPose private draw** reports how many times Sharpie passed a temporary material to the renderer. A positive **submitted** count still needs visual confirmation. **GPOSE-005** can still stop a stamp if the photo model or skin section cannot be isolated.
+
+### What changed in this build
+
+The new path runs only for the verified self copy when the original also references the selected skin. It uses the normal stamp projection and baked color texture. Sharpie supplies its temporary material only to matching render calls. It leaves the shared game handle and the character’s model tables in place. A third owner, missing callback, ambiguous section, changed skin or unavailable hook can stop this route. Existing independent textures continue through the normal renderer.
+
+- **Binding=private draw** means Sharpie prepared a photo-specific route. **Sections** counts matching model sections. **Submitted** counts matching calls handed the private material. **Mismatches** counts calls that no longer matched the captured material. These counters describe the latest prepared copy for each surface.
+- If a mark is missing, record whether **submitted** stayed at zero or increased. Note whether it was the original mark or a new click, whether the face or body was affected and whether moving the camera changed anything.
+- For a second test, undo a photo stamp, redraw or change equipment, then exit and enter again. Confirm no duplicate, displaced or leftover stamps. Stop testing if you see instability.
 
 ### Reading the GPose section
 
@@ -18,7 +28,7 @@ This update helps explain why you can sometimes stamp a friend in GPose while yo
 - **Material** is the live instance. **Resource** is its material definition. **Sampler** is a live texture entry. **Handle**, **kernel** and **GPU** distinguish the texture reference, the game texture object and the underlying graphics image. Two different handles can point to the same image.
 - **Slot usage** shows where Sharpie found a reference. **Live unnamed** means an entry points at the handle but lacks a role label. A resource listing alone cannot prove which image the model draws. **Unseen** means the selected reference was absent in that slot. A separate match by image is labeled explicitly.
 - **Isolation** explains the check that passed or stopped the stamp. **Unknown** means the evidence was missing. **Multiple** means there was more than one match. Neither authorizes a swap.
-- **GPose comparison** pairs only the same surface on you and another player. **Not sampled** is normal during a solo test. **Applied** means Sharpie attached a texture locally. Check the result in the game.
+- **GPose comparison** pairs only the same surface on you and another player. **Not sampled** is normal during a solo test. **Applied** means the placement completed locally. For private draws, also check **submitted**. Check the result in the game.
 - **GPose resources** tracks changes to your original and photo models, materials and texture bindings over time. A gap means a previously seen draw became unavailable at a sample. Brief changes between samples can be missed. After exit, the report compares the original draw with its entry state. It never prints native addresses or identifiers.
 
 ## GPose stamps stay in the photo
