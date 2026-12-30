@@ -2,6 +2,8 @@
 
 **Sharpie Studio © 2026 Mendeko** · [GNU AGPLv3](../LICENSE) · [Release notice](../NOTICE.md)
 
+[Install](../README.md#install-in-dalamud) · [Quick start](#quick-start) · [Placement](#placement-controls) · [Permissions](#requests-and-marks) · [Diagnostics](#diagnostics) · [Build and verify](#build-and-verify) · [Testing](../testing/README.md)
+
 ## Choose where to save
 
 Save your drawing before updating. Reloading Sharpie clears temporary stamps. Your privacy and Face Sync choices from Official 0.2.8.0 or Testing 0.2.8.1 carry over on the same character and PC.

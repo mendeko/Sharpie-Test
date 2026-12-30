@@ -8,15 +8,15 @@
   <a href="release/README.md">Studio guide</a> ·
   <a href="#sharing--privacy">Privacy</a> ·
   <a href="testing/README.md">Testing</a> ·
-  <a href="#official-releases">Downloads</a>
+  <a href="#downloads">Downloads</a>
 </p>
 
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
-| **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.17](testing/README.md) | Try [Create stampable actor](testing/GPose-testing.md) in Sharpie’s Draw tab during GPose. Penumbra is required. Glamourer can copy your outfit, hairstyle and visibility settings. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Official** | [0.2.9.0](release/README.md) | Start here for everyday drawing, sharing and [saving your work](#save-your-work). |
+| **Testing** | [0.2.9.17](testing/README.md) | Try the experimental [GPose actor](testing/GPose-testing.md). Penumbra is required for the actor. Glamourer is optional. |
 
-Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
+Both channels use Sharpie’s custom Dalamud repository. Keep **one copy** enabled.
 
 ## Install in Dalamud
 
@@ -26,12 +26,14 @@ Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular re
    https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/pluginmaster.json
    ```
 
-2. **Save your drawing before updating.** In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Leave **Receive plugin testing versions** off for Official. Keep only one copy enabled.
+2. **Save your drawing before updating.** In `/xlplugins`, install or update **Sharpie Studio** by **Mendeko**. Leave **Receive plugin testing versions** off for Official. To try GPose, follow the [Testing instructions](testing/README.md#get-the-update).
 3. Open `/sharpie`. On first use, choose **Stay offline** or review the privacy notice before enabling sync. In **Draw**, select yourself, draw a shape and choose **Stamp**. Press **Esc** to stop placing it.
 
-Your privacy and Face Sync choices carry over from Official 0.2.8.0 and Testing 0.2.8.1 on the same character and PC. Reloading Sharpie ends the current session and clears temporary marks.
+Reloading Sharpie ends the current session and clears temporary marks. Saved privacy and Face Sync choices carry over on the same character and PC.
 
-## What’s new in 0.2.9.0
+<a id="whats-new-in-0290"></a>
+
+## Save your work
 
 In **Convert & Export**, choose what you want to save. Each option lets you browse folders, paste a path or create a folder, then name your export. [Open saved folder](release/README.md#choose-where-to-save) takes you to the result.
 
@@ -45,7 +47,14 @@ In **Convert & Export**, choose what you want to save. Each option lets you brow
 
 ## In the studio
 
-**Draw** places stamps. **Import** adds images for your own character. **Library** saves designs and favorites. **Marks** removes stamps or withdraws work you placed on others. **Access** controls permissions. **Convert & Export** makes layouts, transparent artwork or eligible skin copies.
+| I want to… | Where to go |
+| --- | --- |
+| Draw and place my first stamp | [Draw and placement controls](release/README.md#placement-controls) |
+| Reuse a drawing or import an image for myself | [Library and Import](release/README.md#artwork-and-stamps) |
+| Change who can see or paint on me | [Access and viewer settings](release/README.md#who-can-see-stamps-on-me) |
+| Remove a stamp or withdraw one I placed | [Requests and marks](release/README.md#requests-and-marks) |
+| Fix a stamp appearing on both cheeks or arms | [Face and body conversion](release/README.md#when-stamps-show-on-both-sides) |
+| Test a stamp in GPose | [Testing guide](testing/README.md#testing-gpose-self-stamps) |
 
 ## Sharing & Privacy
 
@@ -68,9 +77,18 @@ Cloudflare sees the public IP address during sync and official stamp downloads. 
 
 </details>
 
-## Official releases
+<a id="official-releases"></a>
 
-**0.2.9.0** · [Plugin ZIP](release/SharpieStudio-0.2.9.0-dist.zip) · [Matching source](release/SharpieStudio-0.2.9.0-source.zip) · [Checksums](release/SHA256SUMS) · [Build instructions](release/README.md#build-and-verify)
+## Downloads
+
+Use Dalamud for in-game updates. Each build below has its own matching source and checksums.
+
+| Channel | Package | Source | Verify |
+| --- | --- | --- | --- |
+| Official | [0.2.9.0 ZIP](release/SharpieStudio-0.2.9.0-dist.zip) | [Source](release/SharpieStudio-0.2.9.0-source.zip) | [SHA-256](release/SHA256SUMS) |
+| Testing | [0.2.9.17 ZIP](testing/SharpieStudio-0.2.9.17-dist.zip) | [Source](testing/SharpieStudio-0.2.9.17-source.zip) | [SHA-256](testing/SHA256SUMS) |
+
+[Build instructions](release/README.md#build-and-verify) · [Previous versions and matching source](ARCHIVE.md)
 
 ## Report a problem
 
