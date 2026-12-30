@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.5](testing/README.md) | Try private GPose stamps that disappear on exit. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Testing** | [0.2.9.6](testing/README.md) | Try self-stamping in GPose with the new private layer. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
 
 Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
 

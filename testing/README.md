@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.5</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.6</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,13 +12,19 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.5**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.6**. Official stays on **0.2.9.0**.
+
+## Test self-stamping in GPose
+
+If you saw **GPOSE-005** on yourself, try your cheek and shoulder again. When your normal character and your verified photo copy are the only two models using a texture, Sharpie can display ink on a private layer that follows the photo pose. The game texture stays untouched. Another actor using the same texture still blocks that surface.
+
+**Keep Dalamud visible.** The private layer draws over the game. You can close the Sharpie window after placing a stamp. Hiding Dalamud or taking a screenshot that excludes its overlays can hide the ink. Compare your screen with a saved test shot before arranging a longer session. Lighting, filters, hair, clothes, scenery and other people may look different over the ink. The layer checks depth against your posed skin only.
 
 ## GPose stamps stay in the photo
 
 Only you see stamps you place in GPose. You can paint a verified photo copy of yourself or a friend who allows it. Your friend can stay in normal play or open a separate GPose session. Each photographer has their own temporary stamps.
 
-- **Before you start**, check that everyone taking photos has updated to Testing 0.2.9.5. Older builds can still send stamps from GPose. Marks sent before this update follow the usual removal and expiry rules.
+- **Before you start**, check that everyone taking photos has Testing 0.2.9.5 or newer. Earlier builds can still send stamps from GPose. Marks sent before this update follow the usual removal and expiry rules.
 - **During GPose**, regular marks still follow normal sharing, visibility and expiry. New photo stamps stay off the relay and out of stamp PNG and skin PMP exports. Imported artwork stays on your own character.
 - **Ask First** still sends a permission request. One approval covers one placement. The existing permission can take up to two minutes to close. Watch the **Ask again** countdown. An approval can expire or be revoked while you take photos.
 - **When you exit**, Sharpie removes the temporary stamps. Your screenshots and drawing canvas are separate. Losing a connection, changing actors or losing access can clear photo stamps earlier.
@@ -44,7 +50,7 @@ Both tools use your current color and opacity. **Undo** removes one fill or line
 
 Keep Penumbra enabled. Place a small mark on your cheek and another on your shoulder before entering GPose. Check both marks in the photo first. Then open `/sharpie`, look for **GPose active** and try a fresh stamp. Move the camera and check the placement again.
 
-Try a paired friend with their usual painting permissions. Sharpie checks the original player's access and uses the verified photo actor for painting. If the actor is ambiguous or shares a skin texture, placement can pause. Imported artwork stays on your own character.
+Try a paired friend with their usual painting permissions. Sharpie checks the original player's access and uses the verified photo actor for painting. An ambiguous actor or a texture shared with another player can pause placement. Imported artwork stays on your own character.
 
 When you leave GPose, check that the new photo stamps disappear and the earlier marks remain once each. In **Diagnostics**, compare GPose and GPose sync before, during and after the session. See the [test steps and diagnostic codes](GPose-testing.md).
 
@@ -204,7 +210,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.5** · [Plugin ZIP](SharpieStudio-0.2.9.5-dist.zip) · [Matching source](SharpieStudio-0.2.9.5-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.6** · [Plugin ZIP](SharpieStudio-0.2.9.6-dist.zip) · [Matching source](SharpieStudio-0.2.9.6-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.9.5",
+    "AssemblyVersion": "0.2.9.6",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.5-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.5-dist.zip",
-    "LastUpdate": 1798649560,
-    "Changelog": "Save your drawing before updating. Only you see new GPose stamps. They clear on exit. Existing permissions still apply and Ask First may show a countdown. Update both photographers for privacy in both directions. Shared textures can still block placement (GPOSE-005)."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.6-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.6-dist.zip",
+    "LastUpdate": 1798650762,
+    "Changelog": "Save your drawing before updating. Try your cheek and shoulder in GPose. A private layer can now show your stamps when only your original and photo copy share a texture. Keep Dalamud visible and check a saved screenshot. GPOSE-005 still protects textures used by other actors. Check Shared with and Private layer in Diagnostics."
   }
 ]
