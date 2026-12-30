@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.9.0-dist.zip",
     "LastUpdate": 1798564424,
     "Changelog": "Save your drawing before updating. Convert & Export now has three clearer choices. Save your stamps as PNG, export a stamped skin or fix mirrored stamps with a separate face or body mod. Browse or paste a folder path, create a folder and name your export. Sharpie leaves originals untouched. Import and enable any new PMP yourself in Penumbra.",
-    "TestingAssemblyVersion": "0.2.9.1",
+    "TestingAssemblyVersion": "0.2.9.2",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.1-dist.zip",
-    "TestingChangelog": "Save your drawing before updating. If your face scan stopped at a texture edge, try scanning again. Sharpie now checks the base, normal and mask separately. A green message tells you when you can already draw. Diagnostics shows edge settings and helps explain missing painting targets."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.2-dist.zip",
+    "TestingChangelog": "Save your drawing before updating. Draw now starts with black ink on the same Midnight paper. Use Fill inside a closed outline on the active layer, or choose Write to preview and place a line of handwriting. Each fill or line can be undone in one step."
   }
 ]

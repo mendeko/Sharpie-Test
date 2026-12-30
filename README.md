@@ -14,7 +14,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.9.0](release/README.md) | Includes the new export previews, folder browser and Save As dialog. |
-| **Testing** | [0.2.9.1](testing/README.md) | Try the updated face converter and pairing diagnostics. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
+| **Testing** | [0.2.9.2](testing/README.md) | Try Fill and handwritten text in Draw. Opt in with **Receive plugin testing versions** or use the separate Testing feed. |
 
 Sharpie uses a custom Dalamud repository. **Official** is Sharpie’s regular release channel.
 

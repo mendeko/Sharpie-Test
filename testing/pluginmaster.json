@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.9.1",
+    "AssemblyVersion": "0.2.9.2",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.1-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.1-dist.zip",
-    "LastUpdate": 1798568345,
-    "Changelog": "Save your drawing before updating. If your face scan stopped at a texture edge, try scanning again. Sharpie now checks the base, normal and mask separately. A green message tells you when you can already draw. Diagnostics shows edge settings and helps explain missing painting targets."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.2-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.9.2-dist.zip",
+    "LastUpdate": 1798610406,
+    "Changelog": "Save your drawing before updating. Draw now starts with black ink on the same Midnight paper. Use Fill inside a closed outline on the active layer, or choose Write to preview and place a line of handwriting. Each fill or line can be undone in one step."
   }
 ]
