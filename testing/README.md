@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.9.13</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.9.14</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -12,16 +12,18 @@
 
 ## Get the update
 
-**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.13**. Official stays on **0.2.9.0**.
+**Save your drawing first.** Reloading Sharpie clears temporary stamps. In `/xlplugins`, enable **Receive plugin testing versions** for Sharpie Studio on the [regular repository](../README.md#install-in-dalamud) and update. If you already use the [separate Testing feed](pluginmaster.json), update there. Keep one copy enabled. Check that `/sharpie` shows **Testing 0.2.9.14**. Official stays on **0.2.9.0**.
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.13 expands Diagnostics.** Sharpie now compares normal play with GPose and traces the material under your cursor while you aim. The previous experimental rendering hook is unchanged. Missing stamps may still be invisible. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.14 changes how Sharpie draws on your GPose copy.** This experimental build gives the game a second chance to find your painted skin when it draws the model. It covers both marks you already had and stamps you add in GPose. Visibility and stability need an in-game check.
 
-1. In normal play, stamp an exposed shoulder and a cheek. Pause for two seconds. Note which marks appear.
-2. Enter GPose with Penumbra enabled. Check those existing marks **before** you draw.
-3. Aim at the same spots and add fresh stamps with different shapes. If a friend allows it, try their shoulder or cheek too. A solo test is useful. Wait a few seconds and check the camera view and a saved screenshot.
-4. Exit GPose. Only normal marks should remain. Wait a few seconds, then use **Diagnostics → Copy full report** before stamping again. Include what you saw at each step, plus any posing tools you used.
+**Save your drawing before updating.** If you see instability or paint on the wrong character, stop testing and switch back to Official.
+
+1. In normal play, stamp a **dot** on an exposed shoulder and another on your cheek. Confirm you can see both. Wait two seconds.
+2. Enter GPose with Penumbra enabled. **Before drawing**, check which dots came with you. Wait two seconds so Diagnostics can record them.
+3. Use a different shape, such as a **star**, next to each dot. Move the camera and check the picture with the UI hidden. A solo test is fine.
+4. Exit GPose. The dots should remain until their usual expiry. The stars should disappear. Wait a few seconds, then use **Diagnostics → Copy full report** before placing another stamp. Say which dots and stars you saw on the face and body.
 
 One report covers the whole test. No extra button or setting is needed. See the [GPose test guide](GPose-testing.md).
 
@@ -217,7 +219,7 @@ If something disappears, compare the counts retained on return with the current 
 
 ## Downloads
 
-**Testing 0.2.9.13** · [Plugin ZIP](SharpieStudio-0.2.9.13-dist.zip) · [Matching source](SharpieStudio-0.2.9.13-source.zip) · [Checksums](SHA256SUMS)
+**Testing 0.2.9.14** · [Plugin ZIP](SharpieStudio-0.2.9.14-dist.zip) · [Matching source](SharpieStudio-0.2.9.14-source.zip) · [Checksums](SHA256SUMS)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

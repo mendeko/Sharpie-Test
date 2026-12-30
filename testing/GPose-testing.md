@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.9.13 · GPose test guide
+# Sharpie Studio 0.2.9.14 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,12 +6,14 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Testing GPose self-stamps
 
-**Testing 0.2.9.13 expands Diagnostics.** Sharpie now compares normal play with GPose and traces the material under your cursor while you aim. The previous experimental rendering hook is unchanged. Missing stamps may still be invisible. Save your drawing before updating. If the game becomes unstable, disable Testing and return to Official.
+**Testing 0.2.9.14 changes how Sharpie draws on your GPose copy.** This experimental build gives the game a second chance to find your painted skin when it draws the model. It covers both marks you already had and stamps you add in GPose. Visibility and stability need an in-game check.
 
-1. In normal play, stamp an exposed shoulder and a cheek. Pause for two seconds. Note which marks appear.
-2. Enter GPose with Penumbra enabled. Check those existing marks **before** you draw.
-3. Aim at the same spots and add fresh stamps with different shapes. If a friend allows it, try their shoulder or cheek too. A solo test is useful. Wait a few seconds and check the camera view and a saved screenshot.
-4. Exit GPose. Only normal marks should remain. Wait a few seconds, then use **Diagnostics → Copy full report** before stamping again. Include what you saw at each step, plus any posing tools you used.
+**Save your drawing before updating.** If you see instability or paint on the wrong character, stop testing and switch back to Official.
+
+1. In normal play, stamp a **dot** on an exposed shoulder and another on your cheek. Confirm you can see both. Wait two seconds.
+2. Enter GPose with Penumbra enabled. **Before drawing**, check which dots came with you. Wait two seconds so Diagnostics can record them.
+3. Use a different shape, such as a **star**, next to each dot. Move the camera and check the picture with the UI hidden. A solo test is fine.
+4. Exit GPose. The dots should remain until their usual expiry. The stars should disappear. Wait a few seconds, then use **Diagnostics → Copy full report** before placing another stamp. Say which dots and stars you saw on the face and body.
 
 One report covers the whole test. No extra button or setting is needed.
 
@@ -41,10 +43,11 @@ The photo report stays in memory until the next GPose session or logout. Normal 
 
 ### How to read the experimental rendering checks
 
-When the verified photo copy and your regular character share a skin, Sharpie temporarily supplies the painted image through the material, the model’s material list, the material resource and its texture list. These copies belong to Sharpie. It leaves the original model tables and shared texture handle in place. Independent skins continue through the usual stamping path.
+When your verified photo copy shares a skin with your regular character, Sharpie supplies a private copy of the material for two kinds of rendering calls. Each call gets a fresh view of the current pose and releases that view on return. The second call can look up the painted image even after the first has finished. The shared texture and original model tables stay untouched. Independent skins continue through the usual stamping path.
 
 - **Binding=private draw** means the photo copy qualified for this check. If another character also uses the texture, the link is ambiguous or the renderer is unavailable, Sharpie can stop the stamp.
 - **Sections** counts the model sections that share this skin. **Submitted** counts calls made with four matching references. **Returned** counts those that returned normally. These counts can differ while a draw is in progress.
+- **Model passes** counts calls that received the separate model view. The following **returned** and **rejected** counts apply to that second call. **Model views** breaks preparation down by body part and section. For example, **Body#0=0** means Sharpie prepared no second view for that section. A positive count still needs a visual check. The game can draw another section of the same model.
 - **Mismatches** counts draws that no longer match the captured material. **Bypassed** counts calls that passed the first check but could not use a separate model view. **Busy** counts cases where every temporary view was in use.
 - **Replay** includes rebuilding existing marks after a redraw or undo. **Stamp** records a new placement. Each line describes the latest prepared image of that kind for that surface. If a mark is missing, include whether it was visible before entering GPose, while posing and after exit.
 - For a second test, undo a photo stamp, redraw or change equipment, then exit and enter again. Confirm no duplicate, displaced or leftover stamps. Stop testing if you see instability.
