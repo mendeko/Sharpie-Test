@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.5",
+    "AssemblyVersion": "0.2.10.6",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
-    "LastUpdate": 1798736013,
-    "Changelog": "Save your drawing and leave GPose before updating. Canvas now previews transparent edges more sharply. New body stamps recheck coverage at seams on the back and shoulders. Place a fresh stamp to test. If a line remains, copy Diagnostics after placement."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.6-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.6-dist.zip",
+    "LastUpdate": 1798737161,
+    "Changelog": "Save your drawing and leave GPose before updating. Experimental body seam matching checks both sides of visible joins on the same skin texture. Try a fresh stamp across your spine and shoulders. If a line remains, copy Diagnostics immediately after placement."
   }
 ]

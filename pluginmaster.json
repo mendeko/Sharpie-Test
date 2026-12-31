@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "LastUpdate": 1798672254,
     "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser.",
-    "TestingAssemblyVersion": "0.2.10.5",
+    "TestingAssemblyVersion": "0.2.10.6",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
-    "TestingChangelog": "Save your drawing and leave GPose before updating. Canvas now previews transparent edges more sharply. New body stamps recheck coverage at seams on the back and shoulders. Place a fresh stamp to test. If a line remains, copy Diagnostics after placement."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.6-dist.zip",
+    "TestingChangelog": "Save your drawing and leave GPose before updating. Experimental body seam matching checks both sides of visible joins on the same skin texture. Try a fresh stamp across your spine and shoulders. If a line remains, copy Diagnostics immediately after placement."
   }
 ]
