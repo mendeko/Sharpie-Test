@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.9</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.10</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,20 +10,24 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.9** adds extra color around the texture edges of new body stamps to reduce visible seams. Official remains on 0.2.10.1.
+**Testing 0.2.10.10** adds an experimental fix for narrow lines down the back and shoulders on new stamps. Official remains on 0.2.10.1.
 
 ## Try the seam test
 
-1. Save your drawing and leave GPose before updating. Check for **0.2.10.9** in `/sharpie`.
-2. Remove the old test mark. Place **one new solid pink stamp** over your spine and both shoulders. Check the joins from behind and from the side, close up and zoomed out.
-3. If a line or unexpected color remains, copy **Diagnostics → Last stamp** immediately. A close-up helps too.
-4. Undo the test stamp and try a transparent stripe through the middle. It should stay clear.
+1. Save your drawing and leave GPose before updating. Check that `/sharpie` shows **0.2.10.10**.
+2. In normal play, remove your old test mark. Place **one fresh solid pink stamp** across your own spine and shoulders. Look for a line down the back or stray pink on your hands.
+3. If a line remains, copy **Diagnostics → Last stamp** and the **Torso edge** line if present. A close-up helps identify where the line is.
+4. Undo the mark and check that your skin returns to its previous appearance.
 
-### What changed
+### How it works
 
-The design keeps its size on your character. Where two visible sections of the model meet, Sharpie copies edge color and opacity into unused texture space. The maximum margin is 16 pixels on a 1K square texture, 32 on 2K and 64 on 4K. The margin shrinks near other surfaces and texture borders. A seam can remain where the neighboring pixels already belong to another surface. Face stamps and existing marks keep their previous behavior.
+Some models use the same texture space for the hands and the edge of the torso. Where a visible join has ink on both sides, Sharpie can now copy up to two pixels of color and opacity beyond the torso edge on a separate texture. Only the verified torso draw on your own character can use that copy. Face stamps, existing marks, exports, GPose and the version other players receive keep their previous behavior. After a model change, the additional margin can disappear. If Sharpie cannot verify the model or material, the regular stamp still uses the previous seam handling.
 
-In **Last stamp**, `bleedPairs` counts samples with ink on both sides. `bleedPixels` counts extra pixels filled and `bleedReach` shows how far the new padding reached from the seam in pixels. `bleedStops` counts directions with limited room. `bleedLimited=1` means a size or work limit shortened or skipped the pass. The earlier `thinAfter` count measures the closest filtering samples before the wider margin.
+### Reading Diagnostics
+
+- `thinAfter` measures the regular stamp. `torsoPixels` counts the extra pixels prepared for the torso. `torsoThin` counts remaining weak samples on opaque joins in that copy. A value of −1 means no separate margin was computed.
+- `torsoDraw=private` means the renderer received a separate torso texture. The **Torso edge** line reports how many material and model calls returned. Only the in-game view can confirm the result.
+- `no-edge` means no eligible margin was added. `binding`, `mesh` or `changed` means the draw could not be verified. `unavailable`, `upload` or `size` indicates a renderer or resource limit. `torsoLimited=1` indicates that a work or size limit affected the pass.
 
 ## Check the preview and body seams
 
@@ -61,8 +65,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.9** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.9**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.10** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.10**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -141,7 +145,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.9** · [Plugin ZIP](SharpieStudio-0.2.10.9-dist.zip) · [Matching source](SharpieStudio-0.2.10.9-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.10** · [Plugin ZIP](SharpieStudio-0.2.10.10-dist.zip) · [Matching source](SharpieStudio-0.2.10.10-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "LastUpdate": 1798672254,
     "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser.",
-    "TestingAssemblyVersion": "0.2.10.9",
+    "TestingAssemblyVersion": "0.2.10.10",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.9-dist.zip",
-    "TestingChangelog": "Save your drawing and leave GPose before updating. New body stamps extend edge color into unused texture space at visible seams. The design keeps its size. Try one fresh solid stamp across the spine and shoulders. Copy Diagnostics right after placement if a line or stray color remains."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.10-dist.zip",
+    "TestingChangelog": "Save your drawing and leave GPose before updating. New stamps on your own character can extend the color across torso seams where hand texture space overlaps. Try one fresh pink stamp across your back in normal play. If a line remains, copy Diagnostics → Last stamp and the Torso edge line if present."
   }
 ]
