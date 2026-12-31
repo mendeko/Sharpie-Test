@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "LastUpdate": 1798672254,
     "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser.",
-    "TestingAssemblyVersion": "0.2.10.4",
+    "TestingAssemblyVersion": "0.2.10.5",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.4-dist.zip",
-    "TestingChangelog": "Save your drawing and leave GPose before updating. Layers starts closed. Click the small arrow halfway down the right edge of Canvas or use Layers on the left. Sharpie remembers your choice when adding art and reopening the plugin."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
+    "TestingChangelog": "Save your drawing and leave GPose before updating. Canvas now previews transparent edges more sharply. New body stamps recheck coverage at seams on the back and shoulders. Place a fresh stamp to test. If a line remains, copy Diagnostics after placement."
   }
 ]

@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.4",
+    "AssemblyVersion": "0.2.10.5",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.4-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.4-dist.zip",
-    "LastUpdate": 1798734879,
-    "Changelog": "Save your drawing and leave GPose before updating. Layers starts closed. Click the small arrow halfway down the right edge of Canvas or use Layers on the left. Sharpie remembers your choice when adding art and reopening the plugin."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.5-dist.zip",
+    "LastUpdate": 1798736013,
+    "Changelog": "Save your drawing and leave GPose before updating. Canvas now previews transparent edges more sharply. New body stamps recheck coverage at seams on the back and shoulders. Place a fresh stamp to test. If a line remains, copy Diagnostics after placement."
   }
 ]
