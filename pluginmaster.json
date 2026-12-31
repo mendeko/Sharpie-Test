@@ -23,6 +23,10 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "LastUpdate": 1798672254,
-    "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser."
+    "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser.",
+    "TestingAssemblyVersion": "0.2.10.2",
+    "TestingDalamudApiLevel": 15,
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.2-dist.zip",
+    "TestingChangelog": "Save your work and leave GPose before updating. Testing adds 72 stamps, an 18-layer Canvas, text colors and fonts, live previews, layer transforms and shade boost, favorites, editable saves in a folder you choose, and a new feather logo."
   }
 ]

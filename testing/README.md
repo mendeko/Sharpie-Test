@@ -31,7 +31,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.10.2**. Keep the regular repository disabled while testing.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.2** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.2**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
