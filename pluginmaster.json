@@ -24,9 +24,9 @@
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/release/SharpieStudio-0.2.10.1-dist.zip",
     "LastUpdate": 1798672254,
     "Changelog": "Save your drawing and leave GPose before updating. Select Join Discord in the upper right of any Studio tab to open the community invite in your browser.",
-    "TestingAssemblyVersion": "0.2.10.6",
+    "TestingAssemblyVersion": "0.2.10.7",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.6-dist.zip",
-    "TestingChangelog": "Save your drawing and leave GPose before updating. Experimental body seam matching checks both sides of visible joins on the same skin texture. Try a fresh stamp across your spine and shoulders. If a line remains, copy Diagnostics immediately after placement."
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.7-dist.zip",
+    "TestingChangelog": "Save your drawing and leave GPose before updating. Testing now fills narrow gaps at verified skin seams under opaque artwork. Place one fresh solid stamp across the spine and shoulders. Check for lines or stray color, then copy Diagnostics if either appears."
   }
 ]

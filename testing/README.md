@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.6</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.7</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,15 +10,18 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.6** tries to close fine gaps across visible skin seams on new body stamps. Official remains on 0.2.10.1.
+**Testing 0.2.10.7** checks narrow gaps in new body stamps. Official remains on 0.2.10.1.
 
 ## Try the seam test
 
-Sharpie now matches visible edges that meet on the character even when the two sides are far apart on one skin texture. It skips ambiguous matches. This test covers visible skin only. Full wraparound painting is still a separate feature.
+1. Save your drawing and leave GPose before updating. Check that `/sharpie` shows **0.2.10.7**.
+2. Remove the old test mark. Place **one fresh solid pink stamp** across your spine and shoulders. Zoom in and check from the side too. Existing stamps keep their old placement pixels.
+3. If a line remains or a nearby edge picks up color, copy **Diagnostics → Last stamp** right after placement. Include a close-up if you like.
+4. Undo the test stamp. Try a transparent stripe through the middle and check that the stripe stays clear.
 
-1. Remove your old test mark. Place a **fresh** solid pink stamp across the spine and shoulders. Zoom in on the joins. Older marks keep their original placement pixels.
-2. If a dotted line remains, copy **Diagnostics** right after that stamp and include a close-up. The **Last stamp** section counts edges matched (`edgePairs`), pixels restored (`repaired`) and opaque samples that still show a gap after filtering (`thinAfter` out of `edgeSamples`). These numbers describe the generated texture. A zero sample count gives no coverage result.
-3. Undo the test mark, aim a little to one side and try again. Check that a deliberate transparent stripe in the artwork stays clear.
+Sharpie checks both sides of a visible join and can add color to unused pixels beside opaque artwork. If the skin sections touch with no room between them, Sharpie leaves the occupied pixels alone. A shared narrow margin can also tint a neighboring edge when the game blends colors.
+
+Compare `thinBefore` and `thinAfter` against `edgeSamples` for the generated stamp. `gapFill` counts pixels added in the new pass. `gapOwned` flags samples that reach pixels already assigned to skin. A zero sample count gives no coverage result.
 
 ## Check the preview and body seams
 
@@ -56,8 +59,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.6** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.6**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.7** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.7**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -136,7 +139,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.6** · [Plugin ZIP](SharpieStudio-0.2.10.6-dist.zip) · [Matching source](SharpieStudio-0.2.10.6-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.7** · [Plugin ZIP](SharpieStudio-0.2.10.7-dist.zip) · [Matching source](SharpieStudio-0.2.10.7-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
