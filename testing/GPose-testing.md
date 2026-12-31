@@ -1,12 +1,12 @@
-# Sharpie Studio 0.2.10.1 · GPose test guide
+# Sharpie Studio 0.2.10.2 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
 Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy of Sharpie and check the version in the title bar. This build uses Penumbra’s read-only parent lookup to connect the photo actor to a unique original player. Keep Penumbra enabled.
 
-## Testing update · 0.2.9.19
+## Check Studio before taking photos
 
-**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.1** after the update. Keep one copy enabled.
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.2** after the update. Keep one copy enabled.
 
 ### What to inspect
 
@@ -25,7 +25,7 @@ If the server fails to finish the initial handshake within 30 seconds, Sharpie r
 
 ## Testing GPose self-stamps
 
-**In GPose, select yourself in Sharpie → Draw and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
+**In GPose, select yourself in Sharpie → Canvas and press Create stampable actor.** Sharpie creates a second character beside you. Keep Penumbra enabled. Sharpie handles the actor itself, so you can try this with no posing tools installed and no character file to import.
 
 **Glamourer support from 0.2.9.17** · Sharpie asks Glamourer to copy your current equipment and customization together. This includes hairstyle and color, facial settings, gear, dyes and visibility settings for weapons, hats, visors, ears and crests. A weapon hidden in Glamourer should stay hidden on the new actor.
 
@@ -117,20 +117,20 @@ If it still fails, copy the lines from **Photo actors** through **GPose skipped*
 
 ## Black ink on Lilac paper
 
-**Draw** opens with black ink on soft Lilac paper. Choose **Paper → Midnight** for the original dark canvas. Paper only changes your view. Your stamps, saved drawings and PNGs keep their transparent areas.
+**Canvas** opens with black ink on soft Lilac paper. Choose **Midnight** in the preview dropdown for the original dark canvas. Paper only changes your view. Your stamps, saved drawings and PNGs keep their transparent areas.
 
 Thanks to [Chomuqo](https://github.com/Chomuqo) for [Fill, Write and black ink](https://github.com/mendeko/Sharpie-Test/pull/9).
 
 - **Fill**. Draw a closed shape on one layer. Select a color, choose **Fill** and click inside. Outlines on other layers let ink through.
-- **Write**. Type one line, hover over the canvas to preview it and scroll to resize. Click to place the lettering as ink. Sharpie uses Segoe Print on Windows and shrinks long lines to fit.
+- Choose **Write** for editable text. Pick a font and color, then move the cursor to see the exact placement. Scroll to resize. Sharpie shrinks long lines to fit.
 
-Both tools use your current color and opacity. **Undo** removes one fill or line at a time. To change a line, undo it, edit the text and click again.
+Brush strokes and fills affect ink layers. Painting over editable text starts a new ink layer.
 
 ## Two-screen test
 
 1. Place an ordinary mark before entering GPose. Note its position and timer. Ask a friend to stay in normal play. Enter GPose, open `/sharpie` and check the existing mark before drawing. A shared skin can prevent a mark from displaying.
-2. With permission, place a small star on the friend's photo copy. You should see the star. Your friend may see an access prompt. They should never see the star on their screen or in Marks. Repeat with each of you in your own GPose session.
-3. Try a line across the jaw and neck. Check **Marks** for **GPose only**. **Undo last stamp** should remove both pieces together and stop before the original marks. **Clear pose** clears only temporary stamps on yourself. Removing a specific regular mark or withdrawing shared stamps still affects normal play.
+2. With permission, place a small star on the friend's photo copy. You should see the star. Your friend may see an access prompt. They should never see the star on their screen or in Manage Marks. Repeat with each of you in your own GPose session.
+3. Try a line across the jaw and neck. Check **Manage Marks** for **GPose only**. **Undo last stamp** should remove both pieces together and stop before the original marks. **Clear pose** clears only temporary stamps on yourself. Removing a specific regular mark or withdrawing shared stamps still affects normal play.
 4. Try a camera change and a redraw. Check **Diagnostics** for **Photo stamps** and **Outgoing**. A successful photo placement should increase **created** while **queued** stays at zero. Check that the new mark is absent from both export lists.
 5. Exit, wait for the world character to reload and refresh Diagnostics. Check **remaining=0** and compare the original marks and expiry times. Re-enter and check again. Outside GPose, place a regular stamp with permission and verify ordinary sync still works.
 

@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.1</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.2</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,7 +10,17 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Join Discord** is available at the top right of every Studio tab. Clicking it opens the community invite directly in your browser. Official and Testing both offer 0.2.10.1 through separate feeds.
+**Testing 0.2.10.2** adds 72 stamps, the new quill, an 18-layer Canvas and editable local saves. Official remains on 0.2.10.1.
+
+## Try the new Canvas
+
+1. Open **Stamp Collection → Official stamps**. Check the box on Petal Frog to favorite it. Add the frog and a flower as separate layers. Choose **Move** and drag each layer by its box. Resize from a corner and rotate with the round handle. Hold Shift for 15° steps.
+2. Try **Shade boost** on just the flower. Select **Apply to all** to give each layer the same value. Check opacity, flip, undo and redo.
+3. Drag **Brush size** and **Eraser size** to check the live rings. Choose **Write** or press **T** with shortcuts enabled. Pick ink and a font. Left-click to place a separate text layer or right-click to cancel. Select a text layer to **Edit text**.
+4. Choose **Save**. Pick or create your artwork folder. Look in **Stamp Collection → My artwork**, reopen with **Edit layers** and try **Save as new**. Check that choosing **Cancel** at the delete prompt keeps your file. Test deletion on a disposable duplicate.
+5. Choose a skin tone and **Export PNG**. Check that transparent areas stay clear. Select **Use on self** on a saved design, then **Preview stamp** on Canvas. Left-click to place and right-click in the world to finish. Check the result under **Manage Marks**.
+
+**Keep your artwork folder backed up.** Sharpie remembers your selected folder. Choose **Open folder** or **Change folder** under My artwork. Switching folders leaves your existing files in place. This build opens legacy .ink files as one layer. Official 0.2.10.1 cannot open the new .sharpie files. Imported art stays local, including hidden layers.
 
 Sharpie creates a second actor beside your usual GPose character. The extra actor needs Penumbra. Glamourer can copy your current appearance. You can use this feature without Brio or an imported character file.
 
@@ -21,7 +31,7 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.10.1**. The regular repository offers previews only when a newer Testing build is available.
+- **To stay on Testing**, keep the dedicated repository below. It currently serves **Testing 0.2.10.2**. Keep the regular repository disabled while testing.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -34,7 +44,7 @@ Set your look first. This build asks Glamourer for a single snapshot of equipmen
 | Step | What to look for |
 | --- | --- |
 | 1. In normal play, put a dot on your cheek and one on an exposed shoulder. | Both dots should be visible before entering GPose. |
-| 2. Enter GPose and check the built-in character. In **Draw**, select yourself and click **Create stampable actor**. | Check the existing dots on the **new actor** before adding any ink. Compare hair, outfit, dyes, hat, visor and weapon visibility with the setup line in **Diagnostics**. |
+| 2. Enter GPose and check the built-in character. In **Canvas**, select yourself and click **Create stampable actor**. | Check the existing dots on the **new actor** before adding any ink. Compare hair, outfit, dyes, hat, visor and weapon visibility with the setup line in **Diagnostics**. |
 | 3. Add a small star beside each dot. Hide the UI and move the camera. | The stars should stay on the new actor. Watch for flicker for 15 seconds at two zoom levels. |
 | 4. Select **Remove stampable actor** or leave GPose. | The extra actor and its stars should disappear. Check the original dots and their timers. |
 
@@ -48,7 +58,7 @@ New GPose stamps stay in your local scene. Painting on another player still uses
 
 ## Other changes
 
-- Draw with black ink on Lilac paper. Choose **Paper → Midnight** for the dark canvas. [Try Fill and Write](GPose-testing.md#black-ink-on-lilac-paper). Thanks to [Chomuqo](https://github.com/Chomuqo) for [the contribution](https://github.com/mendeko/Sharpie-Test/pull/9).
+- Draw with black ink on Lilac paper. Choose **Midnight** in the preview dropdown for the dark canvas. [Try Fill and Write](GPose-testing.md#black-ink-on-lilac-paper). Thanks to [Chomuqo](https://github.com/Chomuqo) for [the contribution](https://github.com/mendeko/Sharpie-Test/pull/9).
 - If a face conversion stopped at a texture edge, try a fresh scan with your usual setup. Check **Map edges** and **Last face scan**. An active Sharpie layout is ready for drawing.
 - For daily use, see [exports](../README.md#save-your-work), [Face Sync](../release/README.md#who-can-see-a-face-stamp), [changing areas](../release/README.md#taking-stamps-into-a-venue) and [privacy](../README.md#sharing--privacy).
 
@@ -69,7 +79,7 @@ Open **Diagnostics** while the issue is happening. Use **Refresh**, then **Copy 
 <details>
 <summary>How to read the fields, texture checks and timings</summary>
 
-Open **Diagnostics** at the bottom of **Draw** or **Convert & Export**. The window stays centered while you scroll through the report. **Refresh** takes a new snapshot. **Copy full report** puts the whole snapshot on the clipboard, including lines outside the visible area.
+Open **Diagnostics** at the bottom of **Canvas** or **Convert & Export**. The window stays centered while you scroll through the report. **Refresh** takes a new snapshot. **Copy full report** puts the whole snapshot on the clipboard, including lines outside the visible area.
 
 After enabling a conversion in Penumbra and redrawing, refresh the report. Under **Your character**, look for **Sharpie layout** beside the face number or body piece you converted. Saving a PMP alone leaves the original layout active.
 
@@ -100,7 +110,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.1** · [Plugin ZIP](SharpieStudio-0.2.10.1-dist.zip) · [Matching source](SharpieStudio-0.2.10.1-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.2** · [Plugin ZIP](SharpieStudio-0.2.10.2-dist.zip) · [Matching source](SharpieStudio-0.2.10.2-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
