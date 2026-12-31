@@ -20,6 +20,7 @@ These are earlier releases. Each row pairs the distribution with the source for 
 
 | Version | Plugin | Matching source |
 | --- | --- | --- |
+| 0.2.10.7 | [Plugin ZIP](testing/SharpieStudio-0.2.10.7-dist.zip) | [Source ZIP](testing/SharpieStudio-0.2.10.7-source.zip) |
 | 0.2.10.6 | [Plugin ZIP](testing/SharpieStudio-0.2.10.6-dist.zip) | [Source ZIP](testing/SharpieStudio-0.2.10.6-source.zip) |
 | 0.2.10.5 | [Plugin ZIP](testing/SharpieStudio-0.2.10.5-dist.zip) | [Source ZIP](testing/SharpieStudio-0.2.10.5-source.zip) |
 | 0.2.10.4 | [Plugin ZIP](testing/SharpieStudio-0.2.10.4-dist.zip) | [Source ZIP](testing/SharpieStudio-0.2.10.4-source.zip) |

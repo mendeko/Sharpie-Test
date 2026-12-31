@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.7",
+    "AssemblyVersion": "0.2.10.8",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.7-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.7-dist.zip",
-    "LastUpdate": 1798739127,
-    "Changelog": "Save your drawing and leave GPose before updating. Testing now fills narrow gaps at verified skin seams under opaque artwork. Place one fresh solid stamp across the spine and shoulders. Check for lines or stray color, then copy Diagnostics if either appears."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.8-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.8-dist.zip",
+    "LastUpdate": 1798739841,
+    "Changelog": "Save your drawing and leave GPose before updating. Sharpie checks which skin section uses each missing pixel at a visible seam. Try one fresh solid stamp across the spine and shoulders. Copy Diagnostics right after placement if a line or stray color remains."
   }
 ]
