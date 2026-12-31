@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.3</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.4</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,7 +10,13 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.3** brings round pink sliders, outline icons and a redesigned Layers panel to Canvas. All 72 stamps and editable projects are still available. Official remains on 0.2.10.1.
+**Testing 0.2.10.4** adds a slide-out Layers drawer so you have more space on Canvas. Official remains on 0.2.10.1.
+
+## Try the Layers drawer
+
+1. Open **Canvas**. Look for a small pink arrow halfway down the right edge. It points left to open Layers and right to close it. The **Layers** button on the left also toggles the drawer.
+2. Select a layer, close the drawer and reopen it. Check that the selection, opacity and rotation stay the same. Resize the window and check that the tab stays centered.
+3. Close the drawer. Add a stamp or place text. The drawer should stay closed. Save your work before reloading the plugin to check that Sharpie remembers your choice.
 
 ## Try the new Canvas
 
@@ -36,8 +42,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.3** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.3**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.4** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.4**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -116,7 +122,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.3** · [Plugin ZIP](SharpieStudio-0.2.10.3-dist.zip) · [Matching source](SharpieStudio-0.2.10.3-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.4** · [Plugin ZIP](SharpieStudio-0.2.10.4-dist.zip) · [Matching source](SharpieStudio-0.2.10.4-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
