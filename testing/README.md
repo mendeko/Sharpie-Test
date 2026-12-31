@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.2</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.3</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,9 +10,14 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.2** adds 72 stamps, the new quill, an 18-layer Canvas and editable local saves. Official remains on 0.2.10.1.
+**Testing 0.2.10.3** brings round pink sliders, outline icons and a redesigned Layers panel to Canvas. All 72 stamps and editable projects are still available. Official remains on 0.2.10.1.
 
 ## Try the new Canvas
+
+- Drag a pink slider handle or Ctrl-click the track to type a number. Watch the mint value. Select the last solid swatch before the checkerboard to preview your design on dark plum paper.
+- Select a layer card, then click its eye to hide or show it. Use the arrows below the list to reorder, the overlapping squares to duplicate, the pencil to rename, the corners to toggle handles and the bin to delete with confirmation.
+- Check **Active layer** and **Whole stamp** separately. Rotate one layer first, then rotate the combined design for placement. **Alignment** is beside the converters.
+- Choose the square for black ink or right-click it for a custom color. **Advanced colors** opens the full palette.
 
 1. Open **Stamp Collection → Official stamps**. Check the box on Petal Frog to favorite it. Add the frog and a flower as separate layers. Choose **Move** and drag each layer by its box. Resize from a corner and rotate with the round handle. Hold Shift for 15° steps.
 2. Try **Shade boost** on just the flower. Select **Apply to all** to give each layer the same value. Check opacity, flip, undo and redo.
@@ -31,8 +36,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.2** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.2**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.3** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.3**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -111,7 +116,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.2** · [Plugin ZIP](SharpieStudio-0.2.10.2-dist.zip) · [Matching source](SharpieStudio-0.2.10.2-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.3** · [Plugin ZIP](SharpieStudio-0.2.10.3-dist.zip) · [Matching source](SharpieStudio-0.2.10.3-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

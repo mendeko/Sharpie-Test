@@ -1,4 +1,4 @@
-# Sharpie Studio 0.2.10.2 · GPose test guide
+# Sharpie Studio 0.2.10.3 · GPose test guide
 
 **Testing build · Dalamud API 15**
 
@@ -6,7 +6,7 @@ Save your drawing first. Reloading Sharpie clears temporary stamps. Run one copy
 
 ## Check Studio before taking photos
 
-**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.2** after the update. Keep one copy enabled.
+**Save your drawing and leave GPose before updating.** Check that `/sharpie` shows **0.2.10.3** after the update. Keep one copy enabled.
 
 ### What to inspect
 

@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.2",
+    "AssemblyVersion": "0.2.10.3",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.2-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.2-dist.zip",
-    "LastUpdate": 1798732237,
-    "Changelog": "Save your work and leave GPose before updating. Testing adds 72 stamps, an 18-layer Canvas, text colors and fonts, live previews, layer transforms and shade boost, favorites, editable saves in a folder you choose, and a new feather logo."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.3-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.3-dist.zip",
+    "LastUpdate": 1798734017,
+    "Changelog": "Save your drawing and leave GPose before updating. Canvas now has round pink sliders, outline icons, a dotted workspace and a serif T for Write. Select a layer card to edit it or use its eye to hide it. Whole stamp controls size and rotation for placement. Alignment is beside the converters."
   }
 ]
