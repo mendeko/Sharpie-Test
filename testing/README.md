@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.8</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.9</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,18 +10,20 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.8** checks which parts of the model use missing pixels along a skin seam. Official remains on 0.2.10.1.
+**Testing 0.2.10.9** adds extra color around the texture edges of new body stamps to reduce visible seams. Official remains on 0.2.10.1.
 
 ## Try the seam test
 
-1. Save your drawing and leave GPose before updating. Check for **0.2.10.8** in `/sharpie`.
-2. Remove the old test mark. Place **one new solid pink stamp** over your spine and both shoulders. Check the joins from behind and from the side.
+1. Save your drawing and leave GPose before updating. Check for **0.2.10.9** in `/sharpie`.
+2. Remove the old test mark. Place **one new solid pink stamp** over your spine and both shoulders. Check the joins from behind and from the side, close up and zoomed out.
 3. If a line or unexpected color remains, copy **Diagnostics → Last stamp** immediately. A close-up helps too.
 4. Undo the test stamp and try a transparent stripe through the middle. It should stay clear.
 
-The new check can restore opaque artwork on a verified part of the same visible surface. It can also use a narrow margin occupied only by duplicate vertices that cannot draw a surface. Separate body parts, hidden surfaces, temporary folds and ambiguous overlaps stay protected. The game can still blend nearby colors across a very narrow margin.
+### What changed
 
-Compare `ownerBefore` and `thinAfter` for weak seam samples. `ownerFill` and `ownerMargin` count pixels restored by the new check. `ownerParts` lists affected pixels by head, body, hands, legs, feet and unknown, in that order. The counts describe the generated texture before the game renders it.
+The design keeps its size on your character. Where two visible sections of the model meet, Sharpie copies edge color and opacity into unused texture space. The maximum margin is 16 pixels on a 1K square texture, 32 on 2K and 64 on 4K. The margin shrinks near other surfaces and texture borders. A seam can remain where the neighboring pixels already belong to another surface. Face stamps and existing marks keep their previous behavior.
+
+In **Last stamp**, `bleedPairs` counts samples with ink on both sides. `bleedPixels` counts extra pixels filled and `bleedReach` shows how far the new padding reached from the seam in pixels. `bleedStops` counts directions with limited room. `bleedLimited=1` means a size or work limit shortened or skipped the pass. The earlier `thinAfter` count measures the closest filtering samples before the wider margin.
 
 ## Check the preview and body seams
 
@@ -59,8 +61,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.8** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.8**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.9** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.9**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -139,7 +141,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.8** · [Plugin ZIP](SharpieStudio-0.2.10.8-dist.zip) · [Matching source](SharpieStudio-0.2.10.8-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.9** · [Plugin ZIP](SharpieStudio-0.2.10.9-dist.zip) · [Matching source](SharpieStudio-0.2.10.9-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 
