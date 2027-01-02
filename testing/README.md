@@ -1,7 +1,7 @@
 <p align="center">
   <img src="../studio-icon.png" width="64" height="64" alt="Sharpie Studio quill">
 </p>
-<h1 align="center">Sharpie Studio · Testing 0.2.10.10</h1>
+<h1 align="center">Sharpie Studio · Testing 0.2.10.11</h1>
 <p align="center">
   <a href="#get-the-update">Install</a> ·
   <a href="../release/README.md">Official guide</a> ·
@@ -10,24 +10,20 @@
   <a href="#downloads">Downloads</a>
 </p>
 
-**Testing 0.2.10.10** adds an experimental fix for narrow lines down the back and shoulders on new stamps. Official remains on 0.2.10.1.
+**Testing 0.2.10.11** adds per-character skin rendering in normal play and clearer body scans. Official stays on 0.2.10.1.
 
-## Try the seam test
+## Check a body stamp after redraw
 
-1. Save your drawing and leave GPose before updating. Check that `/sharpie` shows **0.2.10.10**.
-2. In normal play, remove your old test mark. Place **one fresh solid pink stamp** across your own spine and shoulders. Look for a line down the back or stray pink on your hands.
-3. If a line remains, copy **Diagnostics → Last stamp** and the **Torso edge** line if present. A close-up helps identify where the line is.
-4. Undo the mark and check that your skin returns to its previous appearance.
+1. Save your drawing and leave GPose. Update in `/xlplugins` and check that `/sharpie` shows **0.2.10.11**.
+2. Keep your usual body and leg mods enabled. Before converting anything, place a small, one-sided mark on your own exposed thigh. Check the other thigh and the torso. If a friend with the same skin is helping, check that their character stays clear on your screen.
+3. Redraw yourself once. Let the skin finish loading. Check that the mark returns to the same spot. Undo it and check that your original skin returns. Repeat with the torso.
+4. To check conversion, open **Convert & Export → Body** and scan each piece separately, then together. **No conversion needed** means the two sides already have separate texture space. That piece needs no new .pmp. An inconclusive result leaves the piece unchanged.
 
-### How it works
+When characters share a skin texture, Sharpie can use a separate image for the selected character's verified model. If it cannot identify a safe destination, it stops placement or retries an existing authorized mark. The check runs locally. Sharing, permissions, mark lifetimes and network data stay the same.
 
-Some models use the same texture space for the hands and the edge of the torso. Where a visible join has ink on both sides, Sharpie can now copy up to two pixels of color and opacity beyond the torso edge on a separate texture. Only the verified torso draw on your own character can use that copy. Face stamps, existing marks, exports, GPose and the version other players receive keep their previous behavior. After a model change, the additional margin can disappear. If Sharpie cannot verify the model or material, the regular stamp still uses the previous seam handling.
+If something goes wrong, open **Diagnostics** right away. For stamps, include **Last stamp**, **Skin isolation** and any **Private skin** or **Skin recovery** lines. For conversion, include **Last body scan**. Say which piece you tried and whether the mark ever appeared. A count of renderer calls alone cannot confirm visibility.
 
-### Reading Diagnostics
-
-- `thinAfter` measures the regular stamp. `torsoPixels` counts the extra pixels prepared for the torso. `torsoThin` counts remaining weak samples on opaque joins in that copy. A value of −1 means no separate margin was computed.
-- `torsoDraw=private` means the renderer received a separate torso texture. The **Torso edge** line reports how many material and model calls returned. Only the in-game view can confirm the result.
-- `no-edge` means no eligible margin was added. `binding`, `mesh` or `changed` means the draw could not be verified. `unavailable`, `upload` or `size` indicates a renderer or resource limit. `torsoLimited=1` indicates that a work or size limit affected the pass.
+Offline checks covered a Rue+ torso with 24 LavaBod+ leg options, including LaRue, and simulated characters using one skin. The actual in-game appearance still needs verification.
 
 ## Check the preview and body seams
 
@@ -65,8 +61,8 @@ Sharpie creates a second actor beside your usual GPose character. The extra acto
 Save your drawing and leave GPose before updating. Reloading clears temporary stamps. Keep one copy enabled.
 
 - **For the latest Official build**, follow the [regular installation steps](../README.md#install-in-dalamud). In `/xlplugins`, update Sharpie Studio and check that `/sharpie` shows **0.2.10.1**.
-- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.10** and the **Canvas** tab.
-- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.10**. Enable just one Sharpie repository at a time.
+- **If you installed from the regular repository**, keep it enabled. In `/xlplugins`, right-click Sharpie Studio, check **Receive plugin testing versions**, then check for updates. After updating, open `/sharpie` and look for **0.2.10.11** and the **Canvas** tab.
+- **If you already use the dedicated Testing repository**, the address below also serves **0.2.10.11**. Enable just one Sharpie repository at a time.
 
 ```text
 https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/pluginmaster.json
@@ -104,6 +100,7 @@ Open **Diagnostics** while the issue is happening. Use **Refresh**, then **Copy 
 | Symptom | Useful details |
 | --- | --- |
 | Missing ink or flicker | **Stampable actor**, **GPose Render Inspector**, face or body, which character you checked, and whether old dots or new stars disappeared |
+| Stamp cancelled or missing after redraw | **Last stamp**, **Skin isolation**, **Private skin** or **Skin recovery** and the body piece you tried |
 | Slow first stamp | **Model loads** and **Last stamp**, including read and parse times |
 | Missing friend | **Pairing** during the issue and after recovery, plus what each player saw |
 | Mirroring or conversion issue | **Last face scan** or **Last body scan**, with the affected side and any shading changes |
@@ -145,7 +142,7 @@ For a slow first stamp, compare `pending` (time before placement starts), `rebui
 
 ## Downloads
 
-**Testing 0.2.10.10** · [Plugin ZIP](SharpieStudio-0.2.10.10-dist.zip) · [Matching source](SharpieStudio-0.2.10.10-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
+**Testing 0.2.10.11** · [Plugin ZIP](SharpieStudio-0.2.10.11-dist.zip) · [Matching source](SharpieStudio-0.2.10.11-source.zip) · [Checksums](SHA256SUMS) · [Previous versions](../ARCHIVE.md)
 
 The source ZIP includes the guide, tests and build instructions. To return to Official, use the regular repository, turn off **Receive plugin testing versions** and check the installed version in `/xlplugins`.
 

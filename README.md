@@ -15,7 +15,7 @@
 | Channel | Build | Which one should I use? |
 | --- | --- | --- |
 | **Official** | [0.2.10.1](release/README.md) | Recommended for everyday use. Includes [GPose](release/README.md#stamp-yourself-in-gpose), Fill, Write and the latest fixes. |
-| **Testing** | [0.2.10.10](testing/README.md) | Test the new torso seam fix on your own character. |
+| **Testing** | [0.2.10.11](testing/README.md) | Try per-character stamps on shared skins and improved body scans. |
 
 ## What’s new in 0.2.10.1
 
@@ -96,7 +96,7 @@ Use Dalamud for in-game updates. Each build below has its own matching source an
 | Channel | Package | Source | Verify |
 | --- | --- | --- | --- |
 | Official | [0.2.10.1 ZIP](release/SharpieStudio-0.2.10.1-dist.zip) | [Source](release/SharpieStudio-0.2.10.1-source.zip) | [SHA-256](release/SHA256SUMS) |
-| Testing | [0.2.10.10 ZIP](testing/SharpieStudio-0.2.10.10-dist.zip) | [Source](testing/SharpieStudio-0.2.10.10-source.zip) | [SHA-256](testing/SHA256SUMS) |
+| Testing | [0.2.10.11 ZIP](testing/SharpieStudio-0.2.10.11-dist.zip) | [Source](testing/SharpieStudio-0.2.10.11-source.zip) | [SHA-256](testing/SHA256SUMS) |
 
 [Build instructions](release/README.md#build-and-verify) · [Previous versions and matching source](ARCHIVE.md)
 

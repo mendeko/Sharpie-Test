@@ -3,7 +3,7 @@
     "Author": "Mendeko",
     "Name": "Sharpie Studio",
     "InternalName": "SharpieStudio",
-    "AssemblyVersion": "0.2.10.10",
+    "AssemblyVersion": "0.2.10.11",
     "Description": "Share drawings with friends. Imported images stay on your own character.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/mendeko/Sharpie-Test",
@@ -20,9 +20,9 @@
     "Punchline": "Create and share stamps with nearby friends.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/studio-icon.png",
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.10-dist.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.10-dist.zip",
-    "LastUpdate": 1798746151,
-    "Changelog": "Save your drawing and leave GPose before updating. New stamps on your own character can extend the color across torso seams where hand texture space overlaps. Try one fresh pink stamp across your back in normal play. If a line remains, copy Diagnostics → Last stamp and the Torso edge line if present."
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.11-dist.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/mendeko/Sharpie-Test/main/testing/SharpieStudio-0.2.10.11-dist.zip",
+    "LastUpdate": 1798910529,
+    "Changelog": "Save your drawing and leave GPose before updating. Sharpie can display separate marks on characters who use the same skin. Try a small stamp on your own thigh and redraw once. Body scans now check custom texture assignments and tell you when a piece needs no conversion. If a stamp fails, check Diagnostics → Skin isolation."
   }
 ]
